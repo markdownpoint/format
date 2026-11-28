@@ -592,7 +592,7 @@
                 {
                   "type": "string",
                   "pattern": "^(?=(?=(?:(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³])(?:\\.|(?![^/\\\\#?\\u007f-\\u009f])))[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f]*[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f .](?:\\/(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³])(?:\\.|(?![^/\\\\#?\\u007f-\\u009f])))[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f]*[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f .])*)(?![\\s\\S]))(?!(?:[mM][aA][nN][iI][fF][eE](?:[sSſ][tT]\\.[jJ][sSſ][oO][nN]|(?:ﬅ|ﬆ)\\.[jJ][sSſ][oO][nN])|[pP][rR][eE][vV][iI][eE][wW][sSſ]|[eE][xX][aA][mM][pP][lL][eE])(?:\\/|(?![\\s\\S])))(?!\\.)(?!Icon\\r(?:\\/|(?![\\s\\S])))[^/]+(?:\\/(?!\\.)(?!Icon\\r(?:\\/|(?![\\s\\S])))[^/]+)*(?![\\s\\S]))(?:[^/]*\\/)*[^/]*\\.(?:[pP][nN][gG]|[jJ][pP][gG]|[jJ][pP][eE][gG]|[gG][iI][fF]|[wW][eE][bB][pP]|[sS][vV][gG]|[aA][vV][iI][fF]|[bB][mM][pP])(?![\\s\\S])",
-                  "description": "The image's path, or one path for each color scheme. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder; or a record. Without `file`, there is no image. A file map names light and dark, and can name other schemes. A slide in a scheme the map leaves out uses the light or dark file that matches the scheme's `appearance`."
+                  "description": "The image's path, or one path for each color scheme. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. Without `file`, there is no image. A file map names light and dark, and can name other schemes. A slide in a scheme the map leaves out uses the light or dark file that matches the scheme's `appearance`."
                 },
                 {
                   "type": "object",
@@ -601,10 +601,10 @@
                       "$ref": "#/definitions/file-map"
                     }
                   ],
-                  "description": "The image's path, or one path for each color scheme. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder; or a record. Without `file`, there is no image. A file map names light and dark, and can name other schemes. A slide in a scheme the map leaves out uses the light or dark file that matches the scheme's `appearance`. A file map lets a dark scheme use a file of its own. Every file in the map is the same type."
+                  "description": "The image's path, or one path for each color scheme. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. Without `file`, there is no image. A file map names light and dark, and can name other schemes. A slide in a scheme the map leaves out uses the light or dark file that matches the scheme's `appearance`. A file map lets a dark scheme use a file of its own. Every file in the map is the same type."
                 }
               ],
-              "description": "The image's path, or one path for each color scheme. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder; or a record. Without `file`, there is no image. A file map names light and dark, and can name other schemes. A slide in a scheme the map leaves out uses the light or dark file that matches the scheme's `appearance`."
+              "description": "The image's path, or one path for each color scheme. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. Without `file`, there is no image. A file map names light and dark, and can name other schemes. A slide in a scheme the map leaves out uses the light or dark file that matches the scheme's `appearance`."
             },
             "crop": {
               "type": "object",
@@ -799,7 +799,7 @@
                 "type": "number",
                 "minimum": -33554431.984375,
                 "maximum": 33554431.984375,
-                "description": "How far in canvas units a text with a 3D `model` is in front of the slide. On a text without `model`, `z` does nothing. A model, light, camera, or shadow catcher is at its position's z."
+                "description": "How far in canvas units a text with a 3D `model` is in front of the slide. On a text that doesn't have or inherit `model`, `z` does nothing. A model, light, camera, or shadow catcher is at its position's z."
               },
               "blend-mode": {
                 "$ref": "#/definitions/object.blend-mode"
@@ -927,7 +927,7 @@
                     "const": "none"
                   },
                   {
-                    "description": "A drop shadow behind the object. Without it, the object casts none. On a text, the shadow's lengths are in ems of the font size. The text's words, fill, and stroke cast it as one. A drop shadow's keys work like those of Photoshop's Drop Shadow. The shadow starts as the shape of the letters, their outline, and the text box's fill and stroke. It grows solid by size × spread. Then it is blurred by a Gaussian whose standard deviation is size × (1 − spread) / √6. The size isn't a blur radius.",
+                    "description": "A drop shadow behind the object. An object that doesn't have or inherit `drop-shadow` has no drop shadow. On a text, the shadow's lengths are in ems of the font size. The text's words, fill, and stroke cast it as one. A drop shadow's keys work like those of Photoshop's Drop Shadow. The shadow starts as the shape of the letters, their outline, and the text box's fill and stroke. It grows solid by size × spread. Then it is blurred by a Gaussian whose standard deviation is size × (1 − spread) / √6. The size isn't a blur radius.",
                     "type": "object",
                     "properties": {
                       "size": {
@@ -990,7 +990,7 @@
                     "additionalProperties": false
                   }
                 ],
-                "description": "A drop shadow behind the object. Without it, the object casts none. On a text, the shadow's lengths are in ems of the font size. The text's words, fill, and stroke cast it as one."
+                "description": "A drop shadow behind the object. An object that doesn't have or inherit `drop-shadow` has no drop shadow. On a text, the shadow's lengths are in ems of the font size. The text's words, fill, and stroke cast it as one."
               },
               "text-stroke": {
                 "$ref": "#/definitions/object.text-stroke"
@@ -1234,7 +1234,7 @@
                   "maximum": 65536,
                   "description": "A number in canvas units."
                 },
-                "description": "The width of each of a table's columns in order. The table is as wide as its columns. Without a list, or past its end, a column is 240 times the master's `default-scale` wide."
+                "description": "The width of each of a table's columns in order. The table is as wide as its columns. A column is 240 times the master's `default-scale` wide when its table doesn't have or inherit `column-widths` or when the column is past the list's end."
               },
               "min-row-heights": {
                 "type": "array",
@@ -1312,7 +1312,7 @@
                   {
                     "type": "string",
                     "pattern": "^(?=(?=(?:(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³])(?:\\.|(?![^/\\\\#?\\u007f-\\u009f])))[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f]*[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f .](?:\\/(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³])(?:\\.|(?![^/\\\\#?\\u007f-\\u009f])))[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f]*[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f .])*)(?![\\s\\S]))(?!(?:[mM][aA][nN][iI][fF][eE](?:[sSſ][tT]\\.[jJ][sSſ][oO][nN]|(?:ﬅ|ﬆ)\\.[jJ][sSſ][oO][nN])|[pP][rR][eE][vV][iI][eE][wW][sSſ]|[eE][xX][aA][mM][pP][lL][eE])(?:\\/|(?![\\s\\S])))(?!\\.)(?!Icon\\r(?:\\/|(?![\\s\\S])))[^/]+(?:\\/(?!\\.)(?!Icon\\r(?:\\/|(?![\\s\\S])))[^/]+)*(?![\\s\\S]))(?:[^/]*\\/)*[^/]*\\.(?:[pP][nN][gG]|[jJ][pP][gG]|[jJ][pP][eE][gG]|[gG][iI][fF]|[wW][eE][bB][pP]|[sS][vV][gG]|[aA][vV][iI][fF]|[bB][mM][pP])(?![\\s\\S])",
-                    "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder; or a record. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme."
+                    "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme."
                   },
                   {
                     "type": "object",
@@ -1321,10 +1321,10 @@
                         "$ref": "#/definitions/file-map"
                       }
                     ],
-                    "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder; or a record. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme. A file map lets a dark scheme use a file of its own. Every file in the map is the same type."
+                    "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme. A file map lets a dark scheme use a file of its own. Every file in the map is the same type."
                   }
                 ],
-                "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder; or a record. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme."
+                "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme."
               },
               "link": {
                 "$ref": "#/definitions/object.link"
@@ -1463,10 +1463,10 @@
                   {
                     "type": "string",
                     "pattern": "^(?=(?=(?:(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³])(?:\\.|(?![^/\\\\#?\\u007f-\\u009f])))[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f]*[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f .](?:\\/(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³])(?:\\.|(?![^/\\\\#?\\u007f-\\u009f])))[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f]*[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f .])*)(?![\\s\\S]))(?!(?:[mM][aA][nN][iI][fF][eE](?:[sSſ][tT]\\.[jJ][sSſ][oO][nN]|(?:ﬅ|ﬆ)\\.[jJ][sSſ][oO][nN])|[pP][rR][eE][vV][iI][eE][wW][sSſ]|[eE][xX][aA][mM][pP][lL][eE])(?:\\/|(?![\\s\\S])))(?!\\.)(?!Icon\\r(?:\\/|(?![\\s\\S])))[^/]+(?:\\/(?!\\.)(?!Icon\\r(?:\\/|(?![\\s\\S])))[^/]+)*(?![\\s\\S]))(?:[^/]*\\/)*[^/]*\\.(?:[mM][pP]4|[mM]4[vV]|[mM][oO][vV]|[wW][eE][bB][mM]|[oO][gG][vV])(?![\\s\\S])",
-                    "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder; or a record. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme."
+                    "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme."
                   },
                   {
-                    "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder; or a record. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme. A file map lets a dark scheme use a file of its own. Every file in the map is the same type.",
+                    "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme. A file map lets a dark scheme use a file of its own. Every file in the map is the same type.",
                     "type": "object",
                     "properties": {
                       "light": {
@@ -1504,7 +1504,7 @@
                     }
                   }
                 ],
-                "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder; or a record. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme."
+                "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme."
               },
               "start-on": {
                 "$ref": "#/definitions/object.start-on"
@@ -2298,12 +2298,12 @@
               },
               "delivery": {
                 "const": "by-element",
-                "description": "How the chart's elements grow. With `by-element`, they grow one after another as `progress` rises. Without it, all grow at once."
+                "description": "How the chart's elements grow. With `by-element`, they grow one after another as `progress` rises. When a chart doesn't have or inherit `delivery`, all its elements grow at once."
               },
               "spread": {
                 "type": "number",
                 "minimum": 1,
-                "description": "With `delivery`, how many intervals each element grows for. Without `delivery`, `spread` does nothing."
+                "description": "With `delivery`, how many intervals each element grows for. On a chart that doesn't have or inherit `delivery`, `spread` does nothing."
               },
               "digits": {
                 "enum": [
@@ -2348,7 +2348,7 @@
                 "type": "number",
                 "minimum": 0,
                 "maximum": 1,
-                "description": "The opacity of a rolling counter's unused leading zeros. They are the zeros to the left of both the counter's number and the whole digits its cell has. Without `digits: roll`, `leading-zero-opacity` does nothing."
+                "description": "The opacity of a rolling counter's unused leading zeros. They are the zeros to the left of both the counter's number and the whole digits its cell has. On a counter whose `digits` isn't `roll`, `leading-zero-opacity` does nothing."
               }
             },
             "required": [
@@ -2450,10 +2450,10 @@
                   {
                     "type": "string",
                     "pattern": "^(?=(?=(?:(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³])(?:\\.|(?![^/\\\\#?\\u007f-\\u009f])))[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f]*[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f .](?:\\/(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³])(?:\\.|(?![^/\\\\#?\\u007f-\\u009f])))[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f]*[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f .])*)(?![\\s\\S]))(?!(?:[mM][aA][nN][iI][fF][eE](?:[sSſ][tT]\\.[jJ][sSſ][oO][nN]|(?:ﬅ|ﬆ)\\.[jJ][sSſ][oO][nN])|[pP][rR][eE][vV][iI][eE][wW][sSſ]|[eE][xX][aA][mM][pP][lL][eE])(?:\\/|(?![\\s\\S])))(?!\\.)(?!Icon\\r(?:\\/|(?![\\s\\S])))[^/]+(?:\\/(?!\\.)(?!Icon\\r(?:\\/|(?![\\s\\S])))[^/]+)*(?![\\s\\S]))(?:[^/]*\\/)*[^/]*\\.(?:[mM][pP]3|[mM]4[aA]|[wW][aA][vV]|[oO][gG][gG]|[fF][lL][aA][cC])(?![\\s\\S])",
-                    "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder; or a record. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme."
+                    "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme."
                   },
                   {
-                    "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder; or a record. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme. A file map lets a dark scheme use a file of its own. Every file in the map is the same type.",
+                    "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme. A file map lets a dark scheme use a file of its own. Every file in the map is the same type.",
                     "type": "object",
                     "properties": {
                       "light": {
@@ -2491,7 +2491,7 @@
                     }
                   }
                 ],
-                "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder; or a record. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme."
+                "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme."
               },
               "frame": {
                 "type": "object",
@@ -2674,7 +2674,7 @@
                 "description": "How far in canvas units the camera's lens is shifted up. A lens shift works the same way as Cinema 4D's Film Offset Y, Maya's Vertical Film Offset, and Blender's Shift Y. The camera doesn't turn. What is straight ahead of it shows that far below the picture's middle. The default position's y is that much lower. A level camera whose position leaves out y and z then shows what is at z 0 where the slide lays it out. With a negative shift, the camera is higher and sees the floor from above. With y set, only the lens shifts. A camera with a point of interest turns just enough to show that point at the picture's middle. The default is minus a quarter of the slide's height. A level camera then shows its horizon a quarter of the way down. Write 0 for a camera at the slide's middle."
               },
               "motion-blur": {
-                "description": "The camera's motion blur. The 3D layer blurs along its motion while the shutter is open. Nothing else is blurred. Only exported movies and the Agent's renders show it. A frame is a sixtieth of a second in a movie and in the Agent's renders at any `sampleRate`.",
+                "description": "The camera's motion blur. The 3D layer blurs along its motion while the shutter is open. Nothing else is blurred. Only exported movies and the Agent's renders show it. A frame is a sixtieth of a second in a movie and in the Agent's renders at any `sampleRate`. A camera that doesn't have or inherit `motion-blur` has no motion blur. A camera with an empty `motion-blur` has the default motion blur.",
                 "type": "object",
                 "properties": {
                   "shutter": {
@@ -2856,10 +2856,10 @@
                   {
                     "type": "string",
                     "pattern": "^(?=(?=(?:(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³])(?:\\.|(?![^/\\\\#?\\u007f-\\u009f])))[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f]*[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f .](?:\\/(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³])(?:\\.|(?![^/\\\\#?\\u007f-\\u009f])))[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f]*[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f .])*)(?![\\s\\S]))(?!(?:[mM][aA][nN][iI][fF][eE](?:[sSſ][tT]\\.[jJ][sSſ][oO][nN]|(?:ﬅ|ﬆ)\\.[jJ][sSſ][oO][nN])|[pP][rR][eE][vV][iI][eE][wW][sSſ]|[eE][xX][aA][mM][pP][lL][eE])(?:\\/|(?![\\s\\S])))(?!\\.)(?!Icon\\r(?:\\/|(?![\\s\\S])))[^/]+(?:\\/(?!\\.)(?!Icon\\r(?:\\/|(?![\\s\\S])))[^/]+)*(?![\\s\\S]))(?:[^/]*\\/)*[^/]*\\.(?:[gG][lL][bB])(?![\\s\\S])",
-                    "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder; or a record. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme."
+                    "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme."
                   },
                   {
-                    "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder; or a record. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme. A file map lets a dark scheme use a file of its own. Every file in the map is the same type.",
+                    "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme. A file map lets a dark scheme use a file of its own. Every file in the map is the same type.",
                     "type": "object",
                     "properties": {
                       "light": {
@@ -2897,7 +2897,7 @@
                     }
                   }
                 ],
-                "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder; or a record. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme."
+                "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme."
               },
               "position": {
                 "$ref": "#/definitions/object.position"
@@ -3658,7 +3658,7 @@
                 "$ref": "#/definitions/object.name"
               },
               "position": {
-                "description": "Where the object is in the 3D space. Y is up. It places a model's origin, or the center of a light, the camera, or a shadow catcher. A floor's position is its height. It is written as y. A floor is level and goes on without end. Like a shadow catcher, a floor shows only the shadows cast on it and hides the 3D objects behind it. Without a position, the floor is at the slide's bottom edge.",
+                "description": "Where the object is in the 3D space. Y is up. It places a model's origin, or the center of a light, the camera, or a shadow catcher. A floor's position is its height. It is written as y. A floor is level and goes on without end. Like a shadow catcher, a floor shows only the shadows cast on it and hides the 3D objects behind it. A floor that doesn't have or inherit a `position` is at the slide's bottom edge.",
                 "type": "object",
                 "properties": {
                   "y": {
@@ -3945,6 +3945,12 @@
               "minimum": 0,
               "maximum": 67108862,
               "description": "How blurred the piece is. It is the blur's radius in ems of the piece's own font size. The default is 0."
+            },
+            "wipe": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How much of the piece shows. The piece's own box is wiped with the object's `wipe.angle` and `wipe.feather`. The letters of a 3D text or of a text on a path can't be wiped. At 0, they are hidden. Above 0, they show whole. The default is 1."
             }
           },
           "additionalProperties": false
@@ -4190,6 +4196,12 @@
               "minimum": 0,
               "maximum": 67108862,
               "description": "How blurred the piece is. It is the blur's radius in ems of the piece's own font size. The default is 0."
+            },
+            "wipe": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How much of the piece shows. The piece's own box is wiped with the object's `wipe.angle` and `wipe.feather`. The letters of a 3D text or of a text on a path can't be wiped. At 0, they are hidden. Above 0, they show whole. The default is 1."
             }
           },
           "additionalProperties": false
@@ -6565,7 +6577,7 @@
           "$ref": "#/definitions/nonblank-line"
         }
       ],
-      "description": "A description of the object that screen readers read aloud. It is one line that isn't blank and has no control characters or line breaks. On a shape or a table, the description is read before the words. On a chart, it is read in place of the labels. Without `alt`, an image whose picture matches its code is described by that code on one line. When an edit in MarkdownPoint changes an icon's own `icon` key, the edit removes the icon's `alt` too. An `alt` given in the same edit stays. A step's keyframe for `icon` leaves `alt` as it is. When an edit gives an image or a video another `file`, the edit removes the object's `alt` too. When the object inherits an `alt`, the edit sets `alt` to null in its override. `alt` stays as it is when an edit applies or removes a restyle, gives the image its `restyled-from` file, renames or moves the object's file, gives the image a copy of its file to open in an image editor, or gives a theme's image or video a file for one color scheme. When an edit removes the `file` of an object that isn't inherited, the edit removes its `alt` too. When an edit resets or removes a `file` that an override gives, the edit removes the override's `alt` too. The object then has the `alt` it inherits. An edit that removes an inherited `file`, or resets a `null` `file` alone, leaves `alt` as it is because that `alt` describes what the inherited `file` shows. None of these edits changes the `alt` of an image with `source` because its picture is made from its code. An `alt` given after the `file` in the same edit stays. A change written directly into the presentation's files leaves `alt` as it is too."
+      "description": "A description of the object that screen readers read aloud. It is one line that isn't blank and has no control characters or line breaks. On a shape or a table, the description is read before the words. On a chart, it is read in place of the labels. When an image whose picture matches its code doesn't have or inherit an `alt`, it is described by that code on one line. When an edit in MarkdownPoint changes an icon's own `icon` key, the edit removes the icon's `alt` too. An `alt` given in the same edit stays. A step's keyframe for `icon` leaves `alt` as it is. When an edit gives an image or a video another `file`, the edit removes the object's `alt` too. When the object inherits an `alt`, the edit sets `alt` to null in its override. `alt` stays as it is when an edit applies or removes a restyle, gives the image its `restyled-from` file, renames or moves the object's file, gives the image a copy of its file to open in an image editor, or gives a theme's image or video a file for one color scheme. When an edit removes the `file` of an object that isn't inherited, the edit removes its `alt` too. When an edit resets or removes a `file` that an override gives, the edit removes the override's `alt` too. The object then has the `alt` it inherits. An edit that removes an inherited `file`, or resets a `null` `file` alone, leaves `alt` as it is because that `alt` describes what the inherited `file` shows. None of these edits changes the `alt` of an image with `source` because its picture is made from its code. An `alt` given after the `file` in the same edit stays. A change written directly into the presentation's files leaves `alt` as it is too."
     },
     "object.anchor-point": {
       "type": "object",
@@ -6574,7 +6586,7 @@
           "$ref": "#/definitions/anchor-point"
         }
       ],
-      "description": "The point an object turns and scales about. 0.5, 0.5 is the center. A group and a text with a 3D `model` also tilt about it. It is in fractions of the box the object is drawn at. A growing text box is drawn at the size of its words, and a group at its box. A table is drawn at its columns' widths and its rows' heights. Any other object is drawn at its frame. Without an `anchor-point`, an object turns and scales about its center. A text box that grows turns and scales about the point its text grows from. Leaving out `anchor-point` is the only way to get the default."
+      "description": "The point an object turns and scales about. 0.5, 0.5 is the center. A group and a text with a 3D `model` also tilt about it. It is in fractions of the box the object is drawn at. A growing text box is drawn at the size of its words, and a group at its box. A table is drawn at its columns' widths and its rows' heights. Any other object is drawn at its frame. An object that doesn't have or inherit an `anchor-point` turns and scales about its center. If it is a text box that grows, it turns and scales about the point its text grows from."
     },
     "object.blend-mode": {
       "enum": [
@@ -6623,7 +6635,7 @@
     },
     "object.cast-shadow": {
       "type": "boolean",
-      "description": "Whether a model or a text with a 3D `model` casts shadows. On a light, whether it casts the shadows of the models and texts that cast them. On a text without `model`, `cast-shadow` does nothing."
+      "description": "Whether a model or a text with a 3D `model` casts shadows. On a light, whether it casts the shadows of the models and texts that cast them. On a text that doesn't have or inherit `model`, `cast-shadow` does nothing."
     },
     "object.color": {
       "type": "string",
@@ -6655,7 +6667,7 @@
     },
     "object.decorative": {
       "type": "boolean",
-      "description": "Whether screen readers skip the object as decoration. A decorative shape's words and a decorative chart's labels are skipped too. Without `alt`, an image, video, web video, model, icon, or chart that isn't decorative causes a warning once it has something to show. A counter causes no warning because screen readers read its figure. An image whose picture matches its code causes none either."
+      "description": "Whether screen readers skip the object as decoration. A decorative shape's words and a decorative chart's labels are skipped too. An image, video, web video, model, icon, or chart that isn't decorative and doesn't have or inherit an `alt` causes a warning once it has something to show. A counter causes no warning because screen readers read its figure. An image whose picture matches its code causes none either."
     },
     "object.drop-shadow": {
       "anyOf": [
@@ -6663,7 +6675,7 @@
           "const": "none"
         },
         {
-          "description": "A drop shadow behind the object. Without it, the object casts none. On a text, the shadow's lengths are in ems of the font size. The text's words, fill, and stroke cast it as one. A drop shadow's keys work like those of Photoshop's Drop Shadow. The shadow starts as the shape of what casts it. It grows solid by size × spread. Then it is blurred by a Gaussian whose standard deviation is size × (1 − spread) / √6. The size isn't a blur radius.",
+          "description": "A drop shadow behind the object. An object that doesn't have or inherit `drop-shadow` has no drop shadow. On a text, the shadow's lengths are in ems of the font size. The text's words, fill, and stroke cast it as one. A drop shadow's keys work like those of Photoshop's Drop Shadow. The shadow starts as the shape of what casts it. It grows solid by size × spread. Then it is blurred by a Gaussian whose standard deviation is size × (1 − spread) / √6. The size isn't a blur radius.",
           "type": "object",
           "properties": {
             "size": {
@@ -6720,7 +6732,7 @@
           "additionalProperties": false
         }
       ],
-      "description": "A drop shadow behind the object. Without it, the object casts none. On a text, the shadow's lengths are in ems of the font size. The text's words, fill, and stroke cast it as one."
+      "description": "A drop shadow behind the object. An object that doesn't have or inherit `drop-shadow` has no drop shadow. On a text, the shadow's lengths are in ems of the font size. The text's words, fill, and stroke cast it as one."
     },
     "object.enter": {
       "type": "object",
@@ -6879,7 +6891,7 @@
     },
     "object.loop": {
       "const": "repeat",
-      "description": "With `repeat`, the video or audio plays again from the start of its `media-trim` each time it ends. Without a loop, it plays once. A video then stays on the frame where it stops."
+      "description": "With `repeat`, the video or audio plays again from the start of its `media-trim` each time it ends. A video or audio object that doesn't have or inherit `loop` plays once. A video then stays on the frame where it stops."
     },
     "object.media-trim": {
       "type": "object",
@@ -6955,7 +6967,7 @@
           "$ref": "#/definitions/model-node-name"
         }
       ],
-      "description": "The node of the parent model that a model, a light, a shadow catcher, or the camera moves with. It is the name of one of the model's nodes. Without it, the object moves with the whole model."
+      "description": "The node of the parent model that a model, a light, a shadow catcher, or the camera moves with. It is the name of one of the model's nodes. When an object is parented to a model and doesn't have or inherit `parent-node`, it moves with the whole model."
     },
     "object.point-of-interest": {
       "type": "object",
@@ -6982,7 +6994,7 @@
           "$ref": "#/definitions/theme-supported-image"
         }
       ],
-      "description": "The path to the image the video shows before it plays. The file is a supported image in the theme's folder but not in the previews or example folder. Without a `poster`, a video shows the frame at `poster-time`, and a web video its provider's image. An override that sets a video's `poster` or `poster-time` replaces both."
+      "description": "The path to the image the video shows before it plays. The file is a supported image in the theme's folder but not in the previews or example folder. When a video or a web video doesn't have or inherit a `poster`, the video shows the frame at `poster-time`, and the web video its provider's image. An override that sets a video's `poster` or `poster-time` replaces both."
     },
     "object.repeater": {
       "type": "object",
@@ -7001,7 +7013,7 @@
     },
     "object.rotation-mode": {
       "const": "quaternion",
-      "description": "The form of a 3D object's rotation. Without it, the rotation is in degrees in Cinema 4D's HPB order. With `quaternion`, it is written as w, x, y, and z in its space's axes."
+      "description": "The form of a 3D object's rotation. When a 3D object doesn't have or inherit `rotation-mode`, its rotation is in degrees in Cinema 4D's HPB order. With `quaternion`, it is written as w, x, y, and z in its space's axes."
     },
     "object.scale": {
       "type": "object",
@@ -7096,7 +7108,7 @@
           "$ref": "#/definitions/tilt"
         }
       ],
-      "description": "How far a group or a text with a 3D `model` tilts in depth. The object turns about axes parallel to the slide through its anchor point. Inside a tilted group, they are parallel to that group's picture. The tilt is in degrees. A group's picture is seen in perspective through a 50 mm lens from in front of its anchor point. The slide's camera doesn't change that perspective. A text's model turns in the slide's 3D space about the text's anchor point at the text's `z`. The model is seen through the slide's camera. The text's words and their links are on the turned plane. On a text without `model`, `tilt` does nothing."
+      "description": "How far a group or a text with a 3D `model` tilts in depth. The object turns about axes parallel to the slide through its anchor point. Inside a tilted group, they are parallel to that group's picture. The tilt is in degrees. A group's picture is seen in perspective through a 50 mm lens from in front of its anchor point. The slide's camera doesn't change that perspective. A text's model turns in the slide's 3D space about the text's anchor point at the text's `z`. The model is seen through the slide's camera. The text's words and their links are on the turned plane. On a text that doesn't have or inherit `model`, `tilt` does nothing."
     },
     "object.tracking": {
       "type": "number",

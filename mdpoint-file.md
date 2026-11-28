@@ -450,7 +450,7 @@ A rotation in degrees applies the heading around y, then the pitch around the ob
 
 `effects` gives an object's entrance, exit, or emphasis in a step by name. In this example, the card is hidden until the first click, then fades in over 0.6 seconds.
 
-`curves` lists animated parameters as `object.parameter`. A parameter's keyframes are in its curve's `keyframes`. Each keyframe specifies a value and a `time` in seconds from the start of the step. To delay a move, set the keyframe's `begin`. A step has no delay of its own. A step with no `min-duration`, or a `min-duration` of 0, lasts as long as its effects, its keyframes, its cues, the paragraphs they bring in, and the later copies of a repeated object.
+`curves` lists animated parameters as `object.parameter`. A parameter's keyframes are in its curve's `keyframes`. Each keyframe specifies a value and a `time` in seconds from the start of the step. To delay a move, set the keyframe's `begin`. A step has no delay of its own. A step with no `min-duration`, or a `min-duration` of 0, lasts as long as its effects, its keyframes, its cues, the paragraphs they bring in, and the later copies of a repeated object. A model's clip makes the step last until the clip ends, until the clip's first pass ends if it repeats, or until a later clip in the step blends in fully and animates everything the earlier clip animates. Several later clips can do that together. When the slide leaves by itself with a transition that carries the models on, a clip in the slide's last click makes its step longer only when an `after-previous` step comes right after that step.
 
 Four settings can repeat motion while a slide is visible: a step's `repeat-count` and `loop`, a curve's `loop`, and an Action clip's `loop`.
 
