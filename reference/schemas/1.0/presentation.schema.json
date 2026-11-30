@@ -2311,7 +2311,7 @@
                           ]
                         }
                       ],
-                      "description": "How a line runs between its ends. An elbow line turns at right angles halfway between its ends."
+                      "description": "How a line runs between its ends. An elbow line runs only horizontally and vertically."
                     },
                     "bend": {
                       "anyOf": [
@@ -4464,7 +4464,7 @@
                             "curved",
                             "elbow"
                           ],
-                          "description": "How a line runs between its ends. An elbow line turns at right angles halfway between its ends."
+                          "description": "How a line runs between its ends. An elbow line runs only horizontally and vertically."
                         },
                         "bend": {
                           "type": "number",
@@ -10435,7 +10435,7 @@
             "built-from": {
               "type": "string",
               "pattern": "^markdownpoint\\/text-model\\/[0-9]+:sha256:[0-9a-f]{64}(?![\\s\\S])",
-              "description": "The fingerprint of what the GLB was built from. It is written as `markdownpoint/text-model/<rule>:sha256:<hex>`. With 23 as its `<rule>`, it ends with the SHA-256 of a record of the text's words, the values of the fields they show, the presentation's `locale`, the family of each font role the words use and all the theme's files for that family, and the text's style and layout. The record is written according to RFC 8785's JSON Canonicalization Scheme. A reader that doesn't know the rule draws the text flat."
+              "description": "The fingerprint of what the GLB was built from. It is written as `markdownpoint/text-model/<rule>:sha256:<hex>`. With 24 as its `<rule>`, it ends with the SHA-256 of a record of the text's words, the values of the fields they show, the presentation's `locale`, the family of each font role the words use and all the theme's files for that family, and the text's style and layout. The record is written according to RFC 8785's JSON Canonicalization Scheme. A reader that doesn't know the rule draws the text flat."
             }
           },
           "required": [

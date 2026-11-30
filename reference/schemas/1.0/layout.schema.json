@@ -1975,7 +1975,7 @@
                     ]
                   }
                 ],
-                "description": "How a line runs between its ends. An elbow line turns at right angles halfway between its ends."
+                "description": "How a line runs between its ends. An elbow line runs only horizontally and vertically."
               },
               "bend": {
                 "anyOf": [
@@ -4113,7 +4113,7 @@
                       "curved",
                       "elbow"
                     ],
-                    "description": "How a line runs between its ends. An elbow line turns at right angles halfway between its ends."
+                    "description": "How a line runs between its ends. An elbow line runs only horizontally and vertically."
                   },
                   "bend": {
                     "type": "number",
