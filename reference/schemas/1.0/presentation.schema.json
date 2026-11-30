@@ -29,7 +29,7 @@
           "$ref": "#/definitions/uuid"
         }
       ],
-      "description": "The id of the save that last wrote the file. Each save of a presentation in a connected Dropbox account's folder writes a new one. Other saves and other tools leave it unchanged."
+      "description": "The id of the save that last wrote the file. Each save of a presentation in a connected Dropbox or OneDrive account's folder writes a new id. Other saves and other tools leave it unchanged."
     },
     "md-save-id": {
       "type": "string",
@@ -5886,7 +5886,7 @@
                                   "type": "string",
                                   "description": "The path of the move. It is SVG path data. The path runs from the move's start at 0 0 to its end at 1 0. It is one open contour of 2 to 8,192 points and has at most 2,097,152 characters."
                                 },
-                                "orient": {
+                                "align": {
                                   "type": "boolean",
                                   "description": "Whether the object turns to face along the path. The default is false."
                                 }
@@ -10435,7 +10435,7 @@
             "built-from": {
               "type": "string",
               "pattern": "^markdownpoint\\/text-model\\/[0-9]+:sha256:[0-9a-f]{64}(?![\\s\\S])",
-              "description": "The fingerprint of what the GLB was built from. It is written as `markdownpoint/text-model/<rule>:sha256:<hex>`. With 24 as its `<rule>`, it ends with the SHA-256 of a record of the text's words, the values of the fields they show, the presentation's `locale`, the family of each font role the words use and all the theme's files for that family, and the text's style and layout. The record is written according to RFC 8785's JSON Canonicalization Scheme. A reader that doesn't know the rule draws the text flat."
+              "description": "The fingerprint of what the GLB was built from. It is written as `markdownpoint/text-model/<rule>:sha256:<hex>`. With 25 as its `<rule>`, it ends with the SHA-256 of a record of the text's words, the values of the fields they show, the presentation's `locale`, the family of each font role the words use and all the theme's files for that family, and the text's style and layout. The record is written according to RFC 8785's JSON Canonicalization Scheme. A reader that doesn't know the rule draws the text flat."
             }
           },
           "required": [

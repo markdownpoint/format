@@ -145,7 +145,7 @@
     },
     "faded": {
       "layout": "blank",
-      "scheme": "light",
+      "scheme": "mint",
       "background": {"image":{"file":"media/hills.png","crop":{"scale":1.6,"focal-point":{"x":0.7,"y":0.42}},"opacity":0.3,"grayscale":1}},
       "objects": [
         {

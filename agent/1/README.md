@@ -111,11 +111,18 @@ error stops it.
 | `validation-failed` | Errors stopped the request. From `files_edit`, `issues` lists what the edits would bring in, their errors among them. A `files_edit` call that edits the presentation's parts stops only on the errors its description names. It lands with any other error its edits bring in, such as a slide's own object under an id the slide inherits. Its answer's `issues` give that error. From `files_read`, the files have never read, and `issues` gives the reader's errors. Another request stops on the presentation's errors that keep it from its work. `files_read` lists them. | Fix those errors. Files that have never read take no `files_edit`. Fix them on disk, then read them again. |
 | `unknown-target` | The presentation doesn't exist or no window shows it, or there's no such slide, step, object, theme, layout, or action of Meshy's library. | Read the state again to get the ids. `windows_list` names the presentations that are open. |
 | `conflict` | The author or a collaborator changed what the edits change while they were taken in, the theme's files changed meanwhile, or the slide or theme a command acts on changed while it ran. From `files_edit`, `slideIds` gives the slides where it happened. A conflict only in the deck's part, or in a call that edits the theme, names none. | Read the deck's part again, then the parts of those slides it still lists, or read the theme again. Then retry. |
-| `unavailable` | MarkdownPoint can't be reached or the connection closed. A service it calls isn't answering, such as Meshy, an image provider or the collaboration service. Or the presentation's files can't be read or written right now. The message names which. | When MarkdownPoint isn't running, start it: `mdpoint` doesn't. Otherwise, try again later. After a closed connection, read the state before you retry a change. |
-| `timeout` | MarkdownPoint didn't take the connection within 30 seconds, or didn't answer within `MARKDOWNPOINT_CALL_TIMEOUT`. | A connection it didn't take sent nothing: check that it's running, then try again. A request it didn't answer may still take effect. Read the state before you retry a change. |
+| `unavailable` | MarkdownPoint can't be reached or the connection closed. A service it calls isn't answering, such as Meshy, an image provider, or the collaboration service. Or the presentation's files can't be read or written right now. The message names which. | When MarkdownPoint isn't running, start it. `mdpoint` doesn't start it for you. Otherwise, try again later. If the connection closed before MarkdownPoint answered, see “A request with no answer” below. |
+| `timeout` | MarkdownPoint didn't take the connection within 30 seconds, or didn't answer within `MARKDOWNPOINT_CALL_TIMEOUT`. | If MarkdownPoint didn't take the connection, nothing was sent. Check that it's running, then try again. If it didn't answer, see “A request with no answer” below. |
 | `too-large` | The request is too large for one call: its size or a range's samples. | Send less at once or lower `sampleRate`. |
 | `busy` | Something that can't run at the same time is in progress. It might be another movie export, the presentation opening or closing, another device's turn to edit it, or your earlier requests to Meshy. | Try again when it's done. |
 | `internal` | Something went wrong inside MarkdownPoint or the command. | Report it with the message. |
+
+**A request with no answer.** When MarkdownPoint took the connection but
+didn't answer, the request has finished or stopped, is still running, or never
+arrived. A movie export stops when the connection closes. Some requests can
+still finish later, such as `presentations_create` or an export in another
+format. Read the state before you retry a change. Check the output path before
+you retry an export.
 
 `MARKDOWNPOINT_CALL_TIMEOUT` sets one timeout in seconds for every answer the
 CLI waits for. It takes a number above 0 and at most 2,147,483.647, about 25
@@ -305,4 +312,4 @@ The codes an issue can have:
 | Objects that a slide can't contain together | `3d-parent-cycle`, `aim-cycle`, `group-depth-limit`, `group-order`, `group-parent-cycle`, `object-count-limit` |
 | A key or a value that its object can't have there | `built-from-without-source`, `camera-outside-master`, `color-needs-svg`, `delivery-with-text-path`, `effect-size-limit`, `extra-table-lengths`, `extrusion-with-text-path`, `generation-with-source`, `ignored-animation`, `ignored-animation-value`, `ignored-key`, `ignored-override`, `ignored-override-value`, `ignored-text-block`, `link-letters-out-of-place`, `mask-without-group`, `reserved-camera-id`, `reserved-world-id`, `world-outside-master` |
 | A value an edit writes out where the theme has a name for it | `literal-color-role`, `literal-text-style` |
-| What the rendered slide shows | `image-enlarged`, `low-text-contrast`, `text-hidden`, `text-overflow`, `text-overflow-unchecked` |
+| What the rendered slide shows | `image-enlarged`, `low-text-contrast`, `right-to-left-on-path`, `text-hidden`, `text-overflow`, `text-overflow-unchecked` |
