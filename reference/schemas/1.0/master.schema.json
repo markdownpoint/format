@@ -1001,6 +1001,9 @@
               "inset": {
                 "$ref": "#/definitions/object.inset"
               },
+              "parent-inverse": {
+                "$ref": "#/definitions/object.parent-inverse"
+              },
               "constrain-proportions": {
                 "$ref": "#/definitions/object.constrain-proportions"
               },
@@ -1208,6 +1211,9 @@
               "alt": {
                 "$ref": "#/definitions/object.alt"
               },
+              "parent-inverse": {
+                "$ref": "#/definitions/object.parent-inverse"
+              },
               "constrain-proportions": {
                 "$ref": "#/definitions/object.constrain-proportions"
               },
@@ -1396,6 +1402,9 @@
               "alt": {
                 "$ref": "#/definitions/object.alt"
               },
+              "parent-inverse": {
+                "$ref": "#/definitions/object.parent-inverse"
+              },
               "decorative": {
                 "$ref": "#/definitions/object.decorative"
               },
@@ -1562,6 +1571,9 @@
               },
               "alt": {
                 "$ref": "#/definitions/object.alt"
+              },
+              "parent-inverse": {
+                "$ref": "#/definitions/object.parent-inverse"
               },
               "decorative": {
                 "$ref": "#/definitions/object.decorative"
@@ -1741,6 +1753,9 @@
               "alt": {
                 "$ref": "#/definitions/object.alt"
               },
+              "parent-inverse": {
+                "$ref": "#/definitions/object.parent-inverse"
+              },
               "decorative": {
                 "$ref": "#/definitions/object.decorative"
               },
@@ -1886,6 +1901,9 @@
               "alt": {
                 "$ref": "#/definitions/object.alt"
               },
+              "parent-inverse": {
+                "$ref": "#/definitions/object.parent-inverse"
+              },
               "decorative": {
                 "$ref": "#/definitions/object.decorative"
               },
@@ -2019,6 +2037,9 @@
               "alt": {
                 "$ref": "#/definitions/object.alt"
               },
+              "parent-inverse": {
+                "$ref": "#/definitions/object.parent-inverse"
+              },
               "decorative": {
                 "$ref": "#/definitions/object.decorative"
               },
@@ -2120,6 +2141,9 @@
               },
               "drop-shadow": {
                 "$ref": "#/definitions/object.drop-shadow"
+              },
+              "parent-inverse": {
+                "$ref": "#/definitions/object.parent-inverse"
               },
               "trim": {
                 "$ref": "#/definitions/object.trim"
@@ -2263,6 +2287,9 @@
               },
               "alt": {
                 "$ref": "#/definitions/object.alt"
+              },
+              "parent-inverse": {
+                "$ref": "#/definitions/object.parent-inverse"
               },
               "decorative": {
                 "$ref": "#/definitions/object.decorative"
@@ -2413,6 +2440,9 @@
               },
               "wipe": {
                 "$ref": "#/definitions/object.wipe"
+              },
+              "parent-inverse": {
+                "$ref": "#/definitions/object.parent-inverse"
               },
               "constrain-proportions": {
                 "$ref": "#/definitions/object.constrain-proportions"
@@ -2659,7 +2689,60 @@
                 "$ref": "#/definitions/object.parent-node"
               },
               "parent-inverse": {
-                "$ref": "#/definitions/object.parent-inverse"
+                "type": "array",
+                "items": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "const": 0
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "const": 0
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "const": 0
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "const": 1
+                  }
+                ],
+                "minItems": 16,
+                "maxItems": 16,
+                "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A flat object can have one with or without a `parent`."
               },
               "focal-length": {
                 "type": "number",
@@ -2953,7 +3036,60 @@
                 "$ref": "#/definitions/object.parent-node"
               },
               "parent-inverse": {
-                "$ref": "#/definitions/object.parent-inverse"
+                "type": "array",
+                "items": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "const": 0
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "const": 0
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "const": 0
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "const": 1
+                  }
+                ],
+                "minItems": 16,
+                "maxItems": 16,
+                "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A flat object can have one with or without a `parent`."
               },
               "decorative": {
                 "$ref": "#/definitions/object.decorative"
@@ -3172,7 +3308,60 @@
                     "$ref": "#/definitions/object.parent-node"
                   },
                   "parent-inverse": {
-                    "$ref": "#/definitions/object.parent-inverse"
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "const": 1
+                      }
+                    ],
+                    "minItems": 16,
+                    "maxItems": 16,
+                    "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A flat object can have one with or without a `parent`."
                   },
                   "point-of-interest": {
                     "$ref": "#/definitions/object.point-of-interest"
@@ -3275,7 +3464,60 @@
                     "$ref": "#/definitions/object.parent-node"
                   },
                   "parent-inverse": {
-                    "$ref": "#/definitions/object.parent-inverse"
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "const": 1
+                      }
+                    ],
+                    "minItems": 16,
+                    "maxItems": 16,
+                    "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A flat object can have one with or without a `parent`."
                   },
                   "point-of-interest": {
                     "$ref": "#/definitions/object.point-of-interest"
@@ -3388,7 +3630,60 @@
                     "$ref": "#/definitions/object.parent-node"
                   },
                   "parent-inverse": {
-                    "$ref": "#/definitions/object.parent-inverse"
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "const": 1
+                      }
+                    ],
+                    "minItems": 16,
+                    "maxItems": 16,
+                    "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A flat object can have one with or without a `parent`."
                   },
                   "cast-shadow": {
                     "$ref": "#/definitions/object.cast-shadow"
@@ -3486,7 +3781,60 @@
                     "$ref": "#/definitions/object.parent-node"
                   },
                   "parent-inverse": {
-                    "$ref": "#/definitions/object.parent-inverse"
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "const": 1
+                      }
+                    ],
+                    "minItems": 16,
+                    "maxItems": 16,
+                    "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A flat object can have one with or without a `parent`."
                   },
                   "shape": {
                     "enum": [
@@ -3603,7 +3951,60 @@
                 "$ref": "#/definitions/object.parent-node"
               },
               "parent-inverse": {
-                "$ref": "#/definitions/object.parent-inverse"
+                "type": "array",
+                "items": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "const": 0
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "const": 0
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "const": 0
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "const": 1
+                  }
+                ],
+                "minItems": 16,
+                "maxItems": 16,
+                "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A flat object can have one with or without a `parent`."
               },
               "shadow-color": {
                 "$ref": "#/definitions/object.shadow-color"
@@ -6949,16 +7350,16 @@
           "$ref": "#/definitions/object-id"
         }
       ],
-      "description": "The id of the group, model, or light the object is parented to. The frames and ends of a group's members are in the slide's coordinates. A model, a light, a shadow catcher, or the camera moves with its parent model or light."
+      "description": "The id of the group, model, or light the object is parented to. The frames and ends of a group's members are in the slide's coordinates before any `parent-inverse` is applied. A model, a light, a shadow catcher, or the camera moves with its parent model or light."
     },
     "object.parent-inverse": {
-      "type": "array",
+      "type": "object",
       "allOf": [
         {
           "$ref": "#/definitions/parent-inverse"
         }
       ],
-      "description": "The matrix that leaves the object where it was when it was parented. It has 16 numbers, column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers."
+      "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A flat object can have one with or without a `parent`."
     },
     "object.parent-node": {
       "type": "string",
@@ -7161,59 +7562,32 @@
       "pattern": "^(?:[a-z](?![a-z0-9-]*--[a-z0-9-])(?:[a-z0-9-]*[a-z0-9])?|#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}))(?![\\s\\S])"
     },
     "parent-inverse": {
-      "type": "array",
-      "items": [
-        {
-          "type": "number"
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "description": "A number in canvas units."
         },
-        {
-          "type": "number"
+        "y": {
+          "type": "number",
+          "description": "A number in canvas units."
         },
-        {
-          "type": "number"
+        "rotation": {
+          "type": "number",
+          "description": "A number in degrees."
         },
-        {
-          "const": 0
-        },
-        {
-          "type": "number"
-        },
-        {
-          "type": "number"
-        },
-        {
-          "type": "number"
-        },
-        {
-          "const": 0
-        },
-        {
-          "type": "number"
-        },
-        {
-          "type": "number"
-        },
-        {
-          "type": "number"
-        },
-        {
-          "const": 0
-        },
-        {
-          "type": "number"
-        },
-        {
-          "type": "number"
-        },
-        {
-          "type": "number"
-        },
-        {
-          "const": 1
+        "scale": {
+          "type": "number",
+          "minimum": 5e-324
         }
+      },
+      "required": [
+        "x",
+        "y",
+        "rotation",
+        "scale"
       ],
-      "minItems": 16,
-      "maxItems": 16
+      "additionalProperties": false
     },
     "piece-offset.x": {
       "type": "number",
