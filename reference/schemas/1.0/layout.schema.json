@@ -345,7 +345,7 @@
                             "$ref": "#/definitions/space-euler"
                           }
                         ],
-                        "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
+                        "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. If it has a `parent-inverse`, those axes are changed by its `parent-inverse`. An object with a `parent-inverse` and no parent uses the axes of its `parent-inverse`. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
                       },
                       {
                         "type": "object",
@@ -354,7 +354,7 @@
                             "$ref": "#/definitions/space-quaternion"
                           }
                         ],
-                        "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
+                        "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. If it has a `parent-inverse`, those axes are changed by its `parent-inverse`. An object with a `parent-inverse` and no parent uses the axes of its `parent-inverse`. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
                       }
                     ],
                     "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets."
@@ -1155,49 +1155,73 @@
                     "type": "array",
                     "items": [
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
-                        "type": "number"
-                      },
-                      {
-                        "const": 0
-                      },
-                      {
-                        "type": "number"
-                      },
-                      {
-                        "type": "number"
-                      },
-                      {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
                         "const": 0
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
                         "const": 0
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
                         "const": 1
@@ -1207,7 +1231,7 @@
                     "maxItems": 16
                   }
                 ],
-                "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A flat object can have one with or without a `parent`."
+                "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. The other 12 numbers are each from −1 × 10¹⁸ to 1 × 10¹⁸. The object is placed by its other keys and its animation, then by this matrix. With a `parent`, it is then moved, turned, and scaled by its parent and the parent's animation. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A 3D object or a flat object can have a `parent-inverse` with or without a `parent`."
               },
               "constrain-proportions": {
                 "anyOf": [
@@ -4735,7 +4759,7 @@
                             "$ref": "#/definitions/space-euler"
                           }
                         ],
-                        "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
+                        "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. If it has a `parent-inverse`, those axes are changed by its `parent-inverse`. An object with a `parent-inverse` and no parent uses the axes of its `parent-inverse`. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
                       },
                       {
                         "type": "object",
@@ -4744,7 +4768,7 @@
                             "$ref": "#/definitions/space-quaternion"
                           }
                         ],
-                        "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
+                        "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. If it has a `parent-inverse`, those axes are changed by its `parent-inverse`. An object with a `parent-inverse` and no parent uses the axes of its `parent-inverse`. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
                       }
                     ],
                     "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets."
@@ -4780,49 +4804,73 @@
                     "type": "array",
                     "items": [
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
-                        "type": "number"
-                      },
-                      {
-                        "const": 0
-                      },
-                      {
-                        "type": "number"
-                      },
-                      {
-                        "type": "number"
-                      },
-                      {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
                         "const": 0
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
                         "const": 0
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
                         "const": 1
@@ -4830,7 +4878,7 @@
                     ],
                     "minItems": 16,
                     "maxItems": 16,
-                    "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A flat object can have one with or without a `parent`."
+                    "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. The other 12 numbers are each from −1 × 10¹⁸ to 1 × 10¹⁸. The object is placed by its other keys and its animation, then by this matrix. With a `parent`, it is then moved, turned, and scaled by its parent and the parent's animation. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A 3D object or a flat object can have a `parent-inverse` with or without a `parent`."
                   },
                   "decorative": {
                     "$ref": "#/definitions/object.decorative"
@@ -4856,9 +4904,6 @@
                 ],
                 "dependencies": {
                   "parent-node": [
-                    "parent"
-                  ],
-                  "parent-inverse": [
                     "parent"
                   ]
                 },
@@ -4893,7 +4938,7 @@
                                 "$ref": "#/definitions/space-euler"
                               }
                             ],
-                            "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
+                            "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. If it has a `parent-inverse`, those axes are changed by its `parent-inverse`. An object with a `parent-inverse` and no parent uses the axes of its `parent-inverse`. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
                           },
                           {
                             "type": "object",
@@ -4902,7 +4947,7 @@
                                 "$ref": "#/definitions/space-quaternion"
                               }
                             ],
-                            "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
+                            "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. If it has a `parent-inverse`, those axes are changed by its `parent-inverse`. An object with a `parent-inverse` and no parent uses the axes of its `parent-inverse`. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
                           }
                         ],
                         "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets."
@@ -4935,49 +4980,73 @@
                         "type": "array",
                         "items": [
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
-                          },
-                          {
-                            "const": 0
-                          },
-                          {
-                            "type": "number"
-                          },
-                          {
-                            "type": "number"
-                          },
-                          {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
                             "const": 0
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
                             "const": 0
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
+                          },
+                          {
+                            "const": 0
+                          },
+                          {
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
+                          },
+                          {
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
+                          },
+                          {
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
                             "const": 1
@@ -4985,7 +5054,7 @@
                         ],
                         "minItems": 16,
                         "maxItems": 16,
-                        "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A flat object can have one with or without a `parent`."
+                        "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. The other 12 numbers are each from −1 × 10¹⁸ to 1 × 10¹⁸. The object is placed by its other keys and its animation, then by this matrix. With a `parent`, it is then moved, turned, and scaled by its parent and the parent's animation. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A 3D object or a flat object can have a `parent-inverse` with or without a `parent`."
                       },
                       "point-of-interest": {
                         "$ref": "#/definitions/object.point-of-interest"
@@ -5014,9 +5083,6 @@
                     ],
                     "dependencies": {
                       "parent-node": [
-                        "parent"
-                      ],
-                      "parent-inverse": [
                         "parent"
                       ]
                     },
@@ -5049,7 +5115,7 @@
                                 "$ref": "#/definitions/space-euler"
                               }
                             ],
-                            "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
+                            "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. If it has a `parent-inverse`, those axes are changed by its `parent-inverse`. An object with a `parent-inverse` and no parent uses the axes of its `parent-inverse`. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
                           },
                           {
                             "type": "object",
@@ -5058,7 +5124,7 @@
                                 "$ref": "#/definitions/space-quaternion"
                               }
                             ],
-                            "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
+                            "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. If it has a `parent-inverse`, those axes are changed by its `parent-inverse`. An object with a `parent-inverse` and no parent uses the axes of its `parent-inverse`. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
                           }
                         ],
                         "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets."
@@ -5091,49 +5157,73 @@
                         "type": "array",
                         "items": [
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
-                          },
-                          {
-                            "const": 0
-                          },
-                          {
-                            "type": "number"
-                          },
-                          {
-                            "type": "number"
-                          },
-                          {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
                             "const": 0
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
                             "const": 0
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
+                          },
+                          {
+                            "const": 0
+                          },
+                          {
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
+                          },
+                          {
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
+                          },
+                          {
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
                             "const": 1
@@ -5141,7 +5231,7 @@
                         ],
                         "minItems": 16,
                         "maxItems": 16,
-                        "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A flat object can have one with or without a `parent`."
+                        "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. The other 12 numbers are each from −1 × 10¹⁸ to 1 × 10¹⁸. The object is placed by its other keys and its animation, then by this matrix. With a `parent`, it is then moved, turned, and scaled by its parent and the parent's animation. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A 3D object or a flat object can have a `parent-inverse` with or without a `parent`."
                       },
                       "point-of-interest": {
                         "$ref": "#/definitions/object.point-of-interest"
@@ -5181,9 +5271,6 @@
                     "dependencies": {
                       "parent-node": [
                         "parent"
-                      ],
-                      "parent-inverse": [
-                        "parent"
                       ]
                     },
                     "additionalProperties": false
@@ -5215,7 +5302,7 @@
                                 "$ref": "#/definitions/space-euler"
                               }
                             ],
-                            "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
+                            "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. If it has a `parent-inverse`, those axes are changed by its `parent-inverse`. An object with a `parent-inverse` and no parent uses the axes of its `parent-inverse`. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
                           },
                           {
                             "type": "object",
@@ -5224,7 +5311,7 @@
                                 "$ref": "#/definitions/space-quaternion"
                               }
                             ],
-                            "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
+                            "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. If it has a `parent-inverse`, those axes are changed by its `parent-inverse`. An object with a `parent-inverse` and no parent uses the axes of its `parent-inverse`. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
                           }
                         ],
                         "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets."
@@ -5257,49 +5344,73 @@
                         "type": "array",
                         "items": [
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
-                          },
-                          {
-                            "const": 0
-                          },
-                          {
-                            "type": "number"
-                          },
-                          {
-                            "type": "number"
-                          },
-                          {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
                             "const": 0
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
                             "const": 0
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
+                          },
+                          {
+                            "const": 0
+                          },
+                          {
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
+                          },
+                          {
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
+                          },
+                          {
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
                             "const": 1
@@ -5307,7 +5418,7 @@
                         ],
                         "minItems": 16,
                         "maxItems": 16,
-                        "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A flat object can have one with or without a `parent`."
+                        "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. The other 12 numbers are each from −1 × 10¹⁸ to 1 × 10¹⁸. The object is placed by its other keys and its animation, then by this matrix. With a `parent`, it is then moved, turned, and scaled by its parent and the parent's animation. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A 3D object or a flat object can have a `parent-inverse` with or without a `parent`."
                       },
                       "cast-shadow": {
                         "$ref": "#/definitions/object.cast-shadow"
@@ -5332,9 +5443,6 @@
                     "dependencies": {
                       "parent-node": [
                         "parent"
-                      ],
-                      "parent-inverse": [
-                        "parent"
                       ]
                     },
                     "additionalProperties": false
@@ -5366,7 +5474,7 @@
                                 "$ref": "#/definitions/space-euler"
                               }
                             ],
-                            "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
+                            "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. If it has a `parent-inverse`, those axes are changed by its `parent-inverse`. An object with a `parent-inverse` and no parent uses the axes of its `parent-inverse`. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
                           },
                           {
                             "type": "object",
@@ -5375,7 +5483,7 @@
                                 "$ref": "#/definitions/space-quaternion"
                               }
                             ],
-                            "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
+                            "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. If it has a `parent-inverse`, those axes are changed by its `parent-inverse`. An object with a `parent-inverse` and no parent uses the axes of its `parent-inverse`. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
                           }
                         ],
                         "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets."
@@ -5408,49 +5516,73 @@
                         "type": "array",
                         "items": [
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
-                          },
-                          {
-                            "const": 0
-                          },
-                          {
-                            "type": "number"
-                          },
-                          {
-                            "type": "number"
-                          },
-                          {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
                             "const": 0
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
                             "const": 0
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
-                            "type": "number"
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
+                          },
+                          {
+                            "const": 0
+                          },
+                          {
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
+                          },
+                          {
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
+                          },
+                          {
+                            "type": "number",
+                            "minimum": -1000000000000000000,
+                            "maximum": 1000000000000000000
                           },
                           {
                             "const": 1
@@ -5458,7 +5590,7 @@
                         ],
                         "minItems": 16,
                         "maxItems": 16,
-                        "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A flat object can have one with or without a `parent`."
+                        "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. The other 12 numbers are each from −1 × 10¹⁸ to 1 × 10¹⁸. The object is placed by its other keys and its animation, then by this matrix. With a `parent`, it is then moved, turned, and scaled by its parent and the parent's animation. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A 3D object or a flat object can have a `parent-inverse` with or without a `parent`."
                       },
                       "shape": {
                         "enum": [
@@ -5503,9 +5635,6 @@
                     "dependencies": {
                       "parent-node": [
                         "parent"
-                      ],
-                      "parent-inverse": [
-                        "parent"
                       ]
                     },
                     "additionalProperties": false
@@ -5539,7 +5668,7 @@
                             "$ref": "#/definitions/space-euler"
                           }
                         ],
-                        "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
+                        "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. If it has a `parent-inverse`, those axes are changed by its `parent-inverse`. An object with a `parent-inverse` and no parent uses the axes of its `parent-inverse`. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
                       },
                       {
                         "type": "object",
@@ -5548,7 +5677,7 @@
                             "$ref": "#/definitions/space-quaternion"
                           }
                         ],
-                        "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
+                        "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets. A 3D object turns about its origin in its space's axes. A parented object uses its parent's axes. If it has a `parent-inverse`, those axes are changed by its `parent-inverse`. An object with a `parent-inverse` and no parent uses the axes of its `parent-inverse`. Any other object uses x right, y up, and z toward the viewer. Its rotation is in degrees, or a quaternion in quaternion mode. An object's own rotation in degrees needs x, y, and z. In degrees, the object turns in Cinema 4D's HPB order. It turns by the heading about y, then by the pitch about its own x, then by the bank about its own z. In three.js, that order is Euler order YXZ. With a positive z, the object turns counterclockwise on the slide. With a positive x, its top tilts toward the viewer, and with a positive y, its left side comes forward. A quaternion is glTF's with w first. A Blender quaternion (w, x, y, z) exported to glTF with +Y up is (w, x, z, −y) here. A quaternion's parts are read to six decimal places, and its length doesn't change the rotation. Between two quaternion keyframes, the object turns the shorter way around."
                       }
                     ],
                     "description": "How far a flat object is turned about its `anchor-point` in degrees clockwise. A group's rotation is the angle its box is measured at. A 3D object's rotation is in the form its `rotation-mode` sets."
@@ -5572,49 +5701,73 @@
                     "type": "array",
                     "items": [
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
-                        "type": "number"
-                      },
-                      {
-                        "const": 0
-                      },
-                      {
-                        "type": "number"
-                      },
-                      {
-                        "type": "number"
-                      },
-                      {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
                         "const": 0
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
                         "const": 0
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
-                        "type": "number"
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
+                      },
+                      {
+                        "const": 0
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -1000000000000000000,
+                        "maximum": 1000000000000000000
                       },
                       {
                         "const": 1
@@ -5622,7 +5775,7 @@
                     ],
                     "minItems": 16,
                     "maxItems": 16,
-                    "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A flat object can have one with or without a `parent`."
+                    "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. The other 12 numbers are each from −1 × 10¹⁸ to 1 × 10¹⁸. The object is placed by its other keys and its animation, then by this matrix. With a `parent`, it is then moved, turned, and scaled by its parent and the parent's animation. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A 3D object or a flat object can have a `parent-inverse` with or without a `parent`."
                   },
                   "shadow-color": {
                     "$ref": "#/definitions/object.shadow-color"
@@ -5656,9 +5809,6 @@
                 ],
                 "dependencies": {
                   "parent-node": [
-                    "parent"
-                  ],
-                  "parent-inverse": [
                     "parent"
                   ]
                 },
@@ -9039,7 +9189,7 @@
           "$ref": "#/definitions/parent-inverse"
         }
       ],
-      "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A flat object can have one with or without a `parent`."
+      "description": "The transform that keeps the object where it was before its parent changed. On a 3D object, it is a matrix of 16 numbers listed column by column. Its fourth row is 0, 0, 0, and 1. Those are its 4th, 8th, 12th, and 16th numbers. The other 12 numbers are each from −1 × 10¹⁸ to 1 × 10¹⁸. The object is placed by its other keys and its animation, then by this matrix. With a `parent`, it is then moved, turned, and scaled by its parent and the parent's animation. On a flat object, it is a record of `x`, `y`, `rotation`, and `scale`. First the object is placed by its other keys and its animation. Then it is turned `rotation` degrees clockwise about the top left of its slide and scaled evenly by `scale` from the same point. Then it is moved `x` and `y` canvas units. Last, it is moved, turned, and scaled by the animation and the `parent-inverse` of each group around it. A 3D object or a flat object can have a `parent-inverse` with or without a `parent`."
     },
     "object.parent-node": {
       "type": "string",
@@ -9250,10 +9400,14 @@
       "properties": {
         "x": {
           "type": "number",
+          "minimum": -65536000000,
+          "maximum": 65536000000,
           "description": "A number in canvas units."
         },
         "y": {
           "type": "number",
+          "minimum": -65536000000,
+          "maximum": 65536000000,
           "description": "A number in canvas units."
         },
         "rotation": {
@@ -9262,7 +9416,8 @@
         },
         "scale": {
           "type": "number",
-          "minimum": 5e-324
+          "minimum": 0.000001,
+          "maximum": 1000000
         }
       },
       "required": [
