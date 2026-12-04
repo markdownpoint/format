@@ -591,17 +591,50 @@
               "anyOf": [
                 {
                   "type": "string",
-                  "pattern": "^(?=(?=(?:(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³])(?:\\.|(?![^/\\\\#?\\u007f-\\u009f])))[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f]*[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f .](?:\\/(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³])(?:\\.|(?![^/\\\\#?\\u007f-\\u009f])))[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f]*[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f .])*)(?![\\s\\S]))(?!(?:[mM][aA][nN][iI][fF][eE](?:[sSſ][tT]\\.[jJ][sSſ][oO][nN]|(?:ﬅ|ﬆ)\\.[jJ][sSſ][oO][nN])|[pP][rR][eE][vV][iI][eE][wW][sSſ]|[eE][xX][aA][mM][pP][lL][eE])(?:\\/|(?![\\s\\S])))(?!\\.)(?!Icon\\r(?:\\/|(?![\\s\\S])))[^/]+(?:\\/(?!\\.)(?!Icon\\r(?:\\/|(?![\\s\\S])))[^/]+)*(?![\\s\\S]))(?:[^/]*\\/)*[^/]*\\.(?:[pP][nN][gG]|[jJ][pP][gG]|[jJ][pP][eE][gG]|[gG][iI][fF]|[wW][eE][bB][pP]|[sS][vV][gG]|[aA][vV][iI][fF]|[bB][mM][pP])(?![\\s\\S])",
+                  "allOf": [
+                    {
+                      "$ref": "#/definitions/theme-file-path"
+                    }
+                  ],
                   "description": "The image's path, or one path for each color scheme. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. Without `file`, there is no image. A file map names light and dark, and can name other schemes. A slide in a scheme the map leaves out uses the light or dark file that matches the scheme's `appearance`."
                 },
                 {
+                  "description": "The image's path, or one path for each color scheme. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. Without `file`, there is no image. A file map names light and dark, and can name other schemes. A slide in a scheme the map leaves out uses the light or dark file that matches the scheme's `appearance`. A file map lets a dark scheme use a file of its own. Every file in the map is the same type.",
                   "type": "object",
-                  "allOf": [
-                    {
-                      "$ref": "#/definitions/file-map"
+                  "properties": {
+                    "light": {
+                      "$ref": "#/definitions/file-map.light"
+                    },
+                    "dark": {
+                      "$ref": "#/definitions/file-map.dark"
                     }
+                  },
+                  "required": [
+                    "light",
+                    "dark"
                   ],
-                  "description": "The image's path, or one path for each color scheme. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. Without `file`, there is no image. A file map names light and dark, and can name other schemes. A slide in a scheme the map leaves out uses the light or dark file that matches the scheme's `appearance`. A file map lets a dark scheme use a file of its own. Every file in the map is the same type."
+                  "propertyNames": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "light",
+                          "dark"
+                        ]
+                      },
+                      {
+                        "pattern": "^[a-z](?![a-z0-9-]*--[a-z0-9-])(?:[a-z0-9-]*[a-z0-9])?(?![\\s\\S])"
+                      }
+                    ]
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/theme-file-path"
+                      }
+                    ],
+                    "description": "A file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder."
+                  }
                 }
               ],
               "description": "The image's path, or one path for each color scheme. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. Without `file`, there is no image. A file map names light and dark, and can name other schemes. A slide in a scheme the map leaves out uses the light or dark file that matches the scheme's `appearance`."
@@ -1321,13 +1354,42 @@
                     "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme."
                   },
                   {
+                    "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme. A file map lets a dark scheme use a file of its own. Every file in the map is the same type.",
                     "type": "object",
-                    "allOf": [
-                      {
-                        "$ref": "#/definitions/file-map"
+                    "properties": {
+                      "light": {
+                        "$ref": "#/definitions/file-map.light"
+                      },
+                      "dark": {
+                        "$ref": "#/definitions/file-map.dark"
                       }
+                    },
+                    "required": [
+                      "light",
+                      "dark"
                     ],
-                    "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme. A file map lets a dark scheme use a file of its own. Every file in the map is the same type."
+                    "propertyNames": {
+                      "anyOf": [
+                        {
+                          "enum": [
+                            "light",
+                            "dark"
+                          ]
+                        },
+                        {
+                          "pattern": "^[a-z](?![a-z0-9-]*--[a-z0-9-])(?:[a-z0-9-]*[a-z0-9])?(?![\\s\\S])"
+                        }
+                      ]
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/theme-file-path"
+                        }
+                      ],
+                      "description": "A file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder."
+                    }
                   }
                 ],
                 "description": "The path of the file the object shows or plays, such as a model's GLB. It is a file path or a record. The file is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder. A master's or a layout's own image, video, audio, or model that isn't a placeholder can list one file for each color scheme."
@@ -4933,54 +4995,23 @@
       },
       "additionalProperties": false
     },
-    "file-map": {
-      "type": "object",
-      "properties": {
-        "light": {
-          "type": "string",
-          "allOf": [
-            {
-              "$ref": "#/definitions/theme-file-path"
-            }
-          ],
-          "description": "The file for the light scheme, and for other light schemes without their own. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder."
-        },
-        "dark": {
-          "type": "string",
-          "allOf": [
-            {
-              "$ref": "#/definitions/theme-file-path"
-            }
-          ],
-          "description": "The file for the dark scheme, and for other dark schemes without their own. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder."
+    "file-map.dark": {
+      "type": "string",
+      "allOf": [
+        {
+          "$ref": "#/definitions/theme-file-path"
         }
-      },
-      "required": [
-        "light",
-        "dark"
       ],
-      "propertyNames": {
-        "anyOf": [
-          {
-            "enum": [
-              "light",
-              "dark"
-            ]
-          },
-          {
-            "pattern": "^[a-z](?![a-z0-9-]*--[a-z0-9-])(?:[a-z0-9-]*[a-z0-9])?(?![\\s\\S])"
-          }
-        ]
-      },
-      "additionalProperties": {
-        "type": "string",
-        "allOf": [
-          {
-            "$ref": "#/definitions/theme-file-path"
-          }
-        ],
-        "description": "A file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder."
-      }
+      "description": "The file for the dark scheme, and for other dark schemes without their own. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder."
+    },
+    "file-map.light": {
+      "type": "string",
+      "allOf": [
+        {
+          "$ref": "#/definitions/theme-file-path"
+        }
+      ],
+      "description": "The file for the light scheme, and for other light schemes without their own. It is a file path that is in the theme's folder, isn't hidden, isn't manifest.json, and isn't in the previews or example folder."
     },
     "flat-scale": {
       "type": "object",
