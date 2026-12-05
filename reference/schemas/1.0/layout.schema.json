@@ -2349,7 +2349,7 @@
                         "$ref": "#/definitions/floor-position"
                       }
                     ],
-                    "description": "Where the object is in the 3D space. Y is up. It places a model's origin, or the center of a light, the camera, or a shadow catcher. A floor's position is its height. It is written as y. A floor is level and goes on without end. Like a shadow catcher, a floor shows only the shadows cast on it and hides the 3D objects behind it. A floor that doesn't have or inherit a `position` is at the slide's bottom edge."
+                    "description": "Where the object is in the 3D space. Y is up. It places a model's origin, or the center of a light, the camera, or a shadow catcher. A floor's position is its height. It is written as y. A floor is level and goes on without end. It shows only its reflection and the shadows cast on it. Like a shadow catcher, it hides the 3D objects behind it. A floor that doesn't have or inherit a `position` is at the slide's bottom edge."
                   }
                 ],
                 "description": "Where the object is in the 3D space. Y is up. It places a model's origin, or the center of a light, the camera, or a shadow catcher. A floor's position is its height. It is written as y."
@@ -2786,6 +2786,46 @@
                   }
                 ],
                 "description": "Which way a shadow catcher faces when it isn't turned. With `y`, it lies flat and faces up. With `z`, it is a wall that faces the viewer. This matches Cinema 4D's Plane Orientation."
+              },
+              "reflection": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ],
+                "description": "How strongly a floor reflects the models above it and the texts above it that have a 3D `model`. At 0, it reflects nothing. The floor's shadows are drawn over its reflection, and its `opacity` fades both."
+              },
+              "roughness": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ],
+                "description": "How much a floor's reflection blurs. At 0, the reflection is sharp."
+              },
+              "reach": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0.000001,
+                    "maximum": 1000000000000000000,
+                    "description": "How high in canvas units a point can be above a floor and still show in its reflection. A point's reflection fades linearly from full at the floor to none at this height."
+                  }
+                ],
+                "description": "How high in canvas units a point can be above a floor and still show in its reflection. A point's reflection fades linearly from full at the floor to none at this height."
               },
               "environment": {
                 "anyOf": [
@@ -3365,6 +3405,9 @@
                       "all"
                     ],
                     "description": "Which of the table's lines show. With `none`, no lines show. With `horizontal`, the lines between rows show with the top and bottom edges. With `all`, every line shows with all four edges."
+                  },
+                  "placeholder": {
+                    "$ref": "#/definitions/object.placeholder"
                   }
                 },
                 "required": [
@@ -4491,6 +4534,9 @@
                     "minimum": 0,
                     "maximum": 1,
                     "description": "The opacity of a rolling counter's unused leading zeros. They are the zeros to the left of both the counter's number and the whole digits its cell has. On a counter whose `digits` isn't `roll`, `leading-zero-opacity` does nothing."
+                  },
+                  "placeholder": {
+                    "$ref": "#/definitions/object.placeholder"
                   }
                 },
                 "required": [
@@ -5895,7 +5941,7 @@
                         "$ref": "#/definitions/floor-position"
                       }
                     ],
-                    "description": "Where the object is in the 3D space. Y is up. It places a model's origin, or the center of a light, the camera, or a shadow catcher. A floor's position is its height. It is written as y. A floor is level and goes on without end. Like a shadow catcher, a floor shows only the shadows cast on it and hides the 3D objects behind it. A floor that doesn't have or inherit a `position` is at the slide's bottom edge."
+                    "description": "Where the object is in the 3D space. Y is up. It places a model's origin, or the center of a light, the camera, or a shadow catcher. A floor's position is its height. It is written as y. A floor is level and goes on without end. It shows only its reflection and the shadows cast on it. Like a shadow catcher, it hides the 3D objects behind it. A floor that doesn't have or inherit a `position` is at the slide's bottom edge."
                   },
                   "locked": {
                     "$ref": "#/definitions/object.locked"
@@ -5908,6 +5954,24 @@
                   },
                   "shadow-color": {
                     "$ref": "#/definitions/object.shadow-color"
+                  },
+                  "reflection": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "How strongly a floor reflects the models above it and the texts above it that have a 3D `model`. At 0, it reflects nothing. The floor's shadows are drawn over its reflection, and its `opacity` fades both."
+                  },
+                  "roughness": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "How much a floor's reflection blurs. At 0, the reflection is sharp."
+                  },
+                  "reach": {
+                    "type": "number",
+                    "minimum": 0.000001,
+                    "maximum": 1000000000000000000,
+                    "description": "How high in canvas units a point can be above a floor and still show in its reflection. A point's reflection fades linearly from full at the floor to none at this height."
                   }
                 },
                 "required": [
@@ -9233,7 +9297,7 @@
     },
     "object.placeholder": {
       "type": "boolean",
-      "description": "Whether a layout's text, image, or video is a placeholder."
+      "description": "Whether a layout's text, image, video, chart, or table is a placeholder."
     },
     "object.point-of-interest": {
       "type": "object",

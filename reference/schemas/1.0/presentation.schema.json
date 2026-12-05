@@ -55,17 +55,22 @@
       "description": "The transition from every slide to the next, unless the slide sets its own. Without it, slides cross-dissolve over 0.5 seconds. `cross-dissolve` fades the next slide in over the slide it leaves. `carry-over` moves each object with the same id on both slides. `push` moves both slides along its `direction`, `move-in` brings the next slide in over the one it leaves, and `reveal` moves the one it leaves off the next. `scroll` makes both slides one strip the view travels across. The slide that `scroll` leaves stays as it was, and the next slide's first click plays with the move. `wipe` uncovers the next slide behind a traveling edge. `zoom` grows the next slide in from the center. `fade-through-color` fades the slide it leaves out to its `color` and the next one in from it."
     },
     "soundtrack": {
-      "description": "Music that plays under the whole presentation. A soundtrack starts from its beginning and plays under the slides' own media.",
+      "description": "Music that plays under the whole presentation. A soundtrack starts from the beginning of its first file. It plays its files in order under the slides' own media.",
       "type": "object",
       "properties": {
-        "file": {
-          "type": "string",
-          "pattern": "^(?=(?:media|generated)\\/)(?=(?:(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³])(?:\\.|(?![^/\\\\#?\\u007f-\\u009f])))[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f]*[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f .](?:\\/(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³])(?:\\.|(?![^/\\\\#?\\u007f-\\u009f])))[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f]*[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f .])*)(?![\\s\\S]))(?!(?:[^/]*\\/)*\\.)[\\s\\S]*\\.(?:[mM][pP]3|[mM]4[aA]|[wW][aA][vV]|[oO][gG][gG]|[fF][lL][aA][cC])(?![\\s\\S])",
-          "description": "The music the soundtrack plays. It is an audio file in the presentation's media or generated folder."
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?=(?:media|generated)\\/)(?=(?:(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³])(?:\\.|(?![^/\\\\#?\\u007f-\\u009f])))[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f]*[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f .](?:\\/(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³])(?:\\.|(?![^/\\\\#?\\u007f-\\u009f])))[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f]*[^<>:\"|?*\\u0000-\\u001f/\\\\#?\\u007f-\\u009f .])*)(?![\\s\\S]))(?!(?:[^/]*\\/)*\\.)[\\s\\S]*\\.(?:[mM][pP]3|[mM]4[aA]|[wW][aA][vV]|[oO][gG][gG]|[fF][lL][aA][cC])(?![\\s\\S])",
+            "description": "An audio file in the presentation's media or generated folder."
+          },
+          "minItems": 1,
+          "description": "A list of one or more audio files the soundtrack plays, such as `[\"media/theme.m4a\"]`. Each entry is an audio file in the presentation's media or generated folder. The files play in the order they're listed."
         },
         "loop": {
           "const": "repeat",
-          "description": "With `repeat`, the soundtrack plays again from the start when it ends. Without a loop, it plays once."
+          "description": "With `repeat`, the soundtrack starts over from its first file when its last one ends. Without a loop, it plays once."
         },
         "volume": {
           "type": "number",
@@ -77,17 +82,17 @@
           "type": "number",
           "minimum": 0,
           "maximum": 4294967296,
-          "description": "How long the soundtrack takes to rise linearly from silence each time it starts. It is in seconds. The default is 0."
+          "description": "How long the soundtrack takes to rise linearly from silence each time its first file starts. It is in seconds. The default is 0."
         },
         "fade-out": {
           "type": "number",
           "minimum": 0,
           "maximum": 4294967296,
-          "description": "How long the soundtrack takes to fall linearly to silence before the file ends each time. It is in seconds. Where the two fades overlap, the lower volume is used. The default is 0."
+          "description": "How long the soundtrack takes to fall linearly to silence before its last file ends each time. It is in seconds. Where the two fades overlap, the lower volume is used. The default is 0."
         }
       },
       "required": [
-        "file"
+        "files"
       ],
       "additionalProperties": false
     },
@@ -2648,7 +2653,7 @@
                               "$ref": "#/definitions/floor-position"
                             }
                           ],
-                          "description": "Where the object is in the 3D space. Y is up. It places a model's origin, or the center of a light, the camera, or a shadow catcher. A floor's position is its height. It is written as y. A floor is level and goes on without end. Like a shadow catcher, a floor shows only the shadows cast on it and hides the 3D objects behind it. A floor that doesn't have or inherit a `position` is at the slide's bottom edge."
+                          "description": "Where the object is in the 3D space. Y is up. It places a model's origin, or the center of a light, the camera, or a shadow catcher. A floor's position is its height. It is written as y. A floor is level and goes on without end. It shows only its reflection and the shadows cast on it. Like a shadow catcher, it hides the 3D objects behind it. A floor that doesn't have or inherit a `position` is at the slide's bottom edge."
                         }
                       ],
                       "description": "Where the object is in the 3D space. Y is up. It places a model's origin, or the center of a light, the camera, or a shadow catcher. A floor's position is its height. It is written as y."
@@ -3086,6 +3091,46 @@
                       ],
                       "description": "Which way a shadow catcher faces when it isn't turned. With `y`, it lies flat and faces up. With `z`, it is a wall that faces the viewer. This matches Cinema 4D's Plane Orientation."
                     },
+                    "reflection": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      ],
+                      "description": "How strongly a floor reflects the models above it and the texts above it that have a 3D `model`. At 0, it reflects nothing. The floor's shadows are drawn over its reflection, and its `opacity` fades both."
+                    },
+                    "roughness": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      ],
+                      "description": "How much a floor's reflection blurs. At 0, the reflection is sharp."
+                    },
+                    "reach": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "number",
+                          "minimum": 0.000001,
+                          "maximum": 1000000000000000000,
+                          "description": "How high in canvas units a point can be above a floor and still show in its reflection. A point's reflection fades linearly from full at the floor to none at this height."
+                        }
+                      ],
+                      "description": "How high in canvas units a point can be above a floor and still show in its reflection. A point's reflection fades linearly from full at the floor to none at this height."
+                    },
                     "environment": {
                       "anyOf": [
                         {
@@ -3116,6 +3161,9 @@
                         }
                       ],
                       "description": "How far the World's map is turned about the y axis in degrees. It turns the way a 3D object's rotation y turns the object. It doesn't change a World with a color."
+                    },
+                    "placeholder-layout": {
+                      "$ref": "#/definitions/object.placeholder-layout"
                     }
                   },
                   "additionalProperties": false
@@ -3673,6 +3721,9 @@
                             "all"
                           ],
                           "description": "Which of the table's lines show. With `none`, no lines show. With `horizontal`, the lines between rows show with the top and bottom edges. With `all`, every line shows with all four edges."
+                        },
+                        "placeholder-layout": {
+                          "$ref": "#/definitions/object.placeholder-layout"
                         }
                       },
                       "required": [
@@ -4776,6 +4827,9 @@
                           "minimum": 0,
                           "maximum": 1,
                           "description": "The opacity of a rolling counter's unused leading zeros. They are the zeros to the left of both the counter's number and the whole digits its cell has. On a counter whose `digits` isn't `roll`, `leading-zero-opacity` does nothing."
+                        },
+                        "placeholder-layout": {
+                          "$ref": "#/definitions/object.placeholder-layout"
                         }
                       },
                       "required": [
@@ -6094,7 +6148,7 @@
                               "$ref": "#/definitions/floor-position"
                             }
                           ],
-                          "description": "Where the object is in the 3D space. Y is up. It places a model's origin, or the center of a light, the camera, or a shadow catcher. A floor's position is its height. It is written as y. A floor is level and goes on without end. Like a shadow catcher, a floor shows only the shadows cast on it and hides the 3D objects behind it. A floor that doesn't have or inherit a `position` is at the slide's bottom edge."
+                          "description": "Where the object is in the 3D space. Y is up. It places a model's origin, or the center of a light, the camera, or a shadow catcher. A floor's position is its height. It is written as y. A floor is level and goes on without end. It shows only its reflection and the shadows cast on it. Like a shadow catcher, it hides the 3D objects behind it. A floor that doesn't have or inherit a `position` is at the slide's bottom edge."
                         },
                         "locked": {
                           "$ref": "#/definitions/object.locked"
@@ -6107,6 +6161,24 @@
                         },
                         "shadow-color": {
                           "$ref": "#/definitions/object.shadow-color"
+                        },
+                        "reflection": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1,
+                          "description": "How strongly a floor reflects the models above it and the texts above it that have a 3D `model`. At 0, it reflects nothing. The floor's shadows are drawn over its reflection, and its `opacity` fades both."
+                        },
+                        "roughness": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1,
+                          "description": "How much a floor's reflection blurs. At 0, the reflection is sharp."
+                        },
+                        "reach": {
+                          "type": "number",
+                          "minimum": 0.000001,
+                          "maximum": 1000000000000000000,
+                          "description": "How high in canvas units a point can be above a floor and still show in its reflection. A point's reflection fades linearly from full at the floor to none at this height."
                         }
                       },
                       "required": [
@@ -6587,6 +6659,22 @@
                             "type": "number",
                             "minimum": 0.000001,
                             "description": "How long a clip takes to play through its part of the Action in multiples of that part's length. The part is the clip's `clip-trim`, or the whole Action without one. 2 is half speed, and 0.5 is double. Maya's Clip Scale works the same way. A clip with a `stride` doesn't use it. The default is 1."
+                          },
+                          "clip-offset": {
+                            "description": "How far the clip moves its Action's animation up along the model's own y axis. A negative offset moves the animation down. Without an offset, the clip adds none of its own. An earlier clip's offset stays on each of its roots until a later clip's Action animates that root's translation. A clip's offset moves its Action's animation along the model's own y axis. When an Action puts a model higher or lower than its rest pose, an offset can bring it back to the rest pose's height. The offset moves the Action's roots. A root is a node whose translation is animated by the Action. No node above a root has its translation animated by the Action. Everything under a root moves with it. The offset turns and scales with the model. It blends in with its clip. The offset stays on each root until a later clip's Action animates that root's translation. Maya's Time Editor offsets a clip too.",
+                            "type": "object",
+                            "properties": {
+                              "y": {
+                                "type": "number",
+                                "minimum": -1000000000000000000,
+                                "maximum": 1000000000000000000,
+                                "description": "How far the Action's animation moves along the model's own y axis. A negative value moves it down. The value is in the GLB's units. A model's GLB is in meters, and a 3D text's GLB is in ems."
+                              }
+                            },
+                            "required": [
+                              "y"
+                            ],
+                            "additionalProperties": false
                           }
                         },
                         "required": [
@@ -10197,7 +10285,7 @@
           "$ref": "#/definitions/layout-key"
         }
       ],
-      "description": "The layout the object came from. When the slide's layout or theme changes and a filled placeholder goes away, MarkdownPoint leaves the placeholder's words, image, or video in place as the slide's own object. An object that still has the placeholder's id is marked with the layout it left. When the layout or theme changes again and the slide has a placeholder with a marked object's id, MarkdownPoint puts the object back into that placeholder. A text goes only into a text placeholder, and an image or a video only into an image or a video placeholder."
+      "description": "The layout whose placeholder had a slide's words, image, video, chart, or table. When the slide's layout or theme changes and a filled text placeholder goes away, its words stay under its id. The slide's override for that id names the layout they left. The words show as that layout's text placeholder, and the override's other changes apply to them. When the override names no layout, or that layout has no text placeholder with that id, the words show in the master's default text box. When the slide's layout or master has an object with that id that isn't a text placeholder, the words show, and that object shows unless it is removed from the slide. That object shows exactly as the theme defines it. It can't be changed on the slide. It is changed in the layout or master. The override's other changes still apply to the words. In the slide's animation and its line ends, that id names the words. The words paint where the slide's `objects` lists that id. When an image, video, chart, or table placeholder goes away, what filled it stays in place as one of the slide's own objects. The Markdown table of a chart or a table stays under its marker. The object has the placeholder's id, and its own `placeholder-layout` names the layout it left. The slide has no override for that id. When the layout or theme changes again and the slide's layout has a placeholder with that id, the words, image, video, chart, or table go back into it. Words go only into a text placeholder, an image or a video only into an image or a video placeholder, a chart only into a chart placeholder, and a table only into a table placeholder."
     },
     "object.point-of-interest": {
       "type": "object",

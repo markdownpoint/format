@@ -61,7 +61,13 @@ step. When the app refuses it with `refused`, `validation-failed`, or
 `conflict`, nothing changed. Its answer gives
 each part it touched as the file now spells it, the `issues` the request
 brought in with every `text-overflow` and `text-hidden` warning standing on the
-slides it edited, and those it `cleared`. Take the next `old` from there. A tool also
+slides it edited, and those it `cleared`. Take the next `old` from there. While
+MarkdownPoint can't read or save the presentation's files on disk, a call that
+edits the presentation's parts lands and waits in the window unsaved. When
+MarkdownPoint replaces those edits on a slide with a change made on disk, the
+author can bring them back with Undo. A call that makes or deletes a layout's
+file lands and waits unsaved too. Any other call that edits the theme fails with
+`unavailable` and changes nothing. Either way, `unreadFiles` says why. A tool also
 reads its request from a file, as in `mdpoint files_edit edits.json`, or from
 stdin with `-`.
 
@@ -85,7 +91,10 @@ such as `refused:`.
 A failed MCP tool answers with `isError` and the same `{"error": …}` as its
 text. That record also includes what a caller needs to read beside its code: the
 `issues` of a `validation-failed` from `files_edit` or `files_read`, the `edit` of a `refused` request
-whose `old` isn't empty and its part doesn't hold once, or the ids of a conflict's `slideIds`.
+whose `old` isn't empty and its part doesn't hold once, the ids of a conflict's
+`slideIds`, or the `unreadFiles` of an `unavailable` from a `files_edit` call
+that edits the theme while MarkdownPoint can't read or save the presentation's
+files.
 That `edit` is `{ index, found }`. `index` counts its
 place in `edits` from 0. `found` is how many times its part holds its `old`. A check's
 findings are its result, whether it passes or fails. `validate --json` prints
@@ -111,7 +120,7 @@ error stops it.
 | `validation-failed` | Errors stopped the request. From `files_edit`, `issues` lists what the edits would bring in, their errors among them. A `files_edit` call that edits the presentation's parts stops only on the errors its description names. It lands with any other error its edits bring in, such as a slide's own object under an id the slide inherits. Its answer's `issues` give that error. From `files_read`, the files have never read, and `issues` gives the reader's errors. Another request stops on the presentation's errors that keep it from its work. `files_read` lists them. | Fix those errors. Files that have never read take no `files_edit`. Fix them on disk, then read them again. |
 | `unknown-target` | The presentation doesn't exist or no window shows it, or there's no such slide, step, object, theme, layout, or action of Meshy's library. | Read the state again to get the ids. `windows_list` names the presentations that are open. |
 | `conflict` | The author or a collaborator changed what the edits change while they were taken in, the theme's files changed meanwhile, or the slide or theme a command acts on changed while it ran. From `files_edit`, `slideIds` gives the slides where it happened. A conflict only in the deck's part, or in a call that edits the theme, names none. | Read the deck's part again, then the parts of those slides it still lists, or read the theme again. Then retry. |
-| `unavailable` | MarkdownPoint can't be reached or the connection closed. A service it calls isn't answering, such as Meshy, an image provider, or the collaboration service. Or the presentation's files can't be read or written right now. The message names which. | When MarkdownPoint isn't running, start it. `mdpoint` doesn't start it for you. Otherwise, try again later. If the connection closed before MarkdownPoint answered, see “A request with no answer” below. |
+| `unavailable` | MarkdownPoint can't be reached or the connection closed. A service it calls isn't answering, such as Meshy, an image provider, or the collaboration service. Or the presentation's files can't be read or saved right now. The message names which. From a `files_edit` call that edits the theme while MarkdownPoint can't read or save the presentation's files, `unreadFiles` says why. | When MarkdownPoint isn't running, start it. `mdpoint` doesn't start it for you. Otherwise, try again later. If the connection closed before MarkdownPoint answered, see “A request with no answer” below. |
 | `timeout` | MarkdownPoint didn't take the connection within 30 seconds, or didn't answer within `MARKDOWNPOINT_CALL_TIMEOUT`. | If MarkdownPoint didn't take the connection, nothing was sent. Check that it's running, then try again. If it didn't answer, see “A request with no answer” below. |
 | `too-large` | The request is too large for one call: its size or a range's samples. | Send less at once or lower `sampleRate`. |
 | `busy` | Something that can't run at the same time is in progress. It might be another movie export, the presentation opening or closing, another device's turn to edit it, or your earlier requests to Meshy. | Try again when it's done. |
@@ -230,7 +239,7 @@ fields depend on its `source`:
   `bundled` is the fonts that ship with MarkdownPoint. The issue comes once
   for each place where a key names the file. `slideId`, `objectId`, and
   `key` name the place, and `key` is the key that names the file there, such
-  as `file`, `background.image.file`, or `soundtrack.file`. `path` and
+  as `file`, `background.image.file`, or `soundtrack.files`. `path` and
   `location` say where that key's value is written, as in
   `slides.intro.objects.photo.file` in the `.mdpoint` file. A theme's object
   or background image with one file per scheme is at the file the slide shows,
@@ -258,7 +267,7 @@ fields depend on its `source`:
   `slides.intro.objects.rev.series-colors[0]`, and its `objectId` names the
   chart. An issue about a value the object takes from its text style or a field
   with no value has neither `path` nor `location`. An
-  issue whose `location` is in the theme's folder is a `theme` issue instead.
+  issue whose `location` is in the theme's folder is a `theme` issue.
 - `render`, for what drawing a slide finds: `slideId`, and `objectId` or
   `objectIds`. `text-overflow-unchecked` and a `render-failed` issue from
   drawing have no `slideId`, `objectId`, or `objectIds`. `validate`

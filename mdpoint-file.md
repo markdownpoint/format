@@ -93,7 +93,7 @@ When rounding to six decimal places changes a number in the file, MarkdownPoint 
 
 The keys in `slides` match the slide ids in the .md file, and the .md file sets their order. `layout` selects a layout from the theme. `scheme` selects a color scheme. If it's omitted, the slide uses its layout's scheme. A scheme or override value set on the slide stays even when it equals the inherited value. A later change to the theme doesn't change it. Only a reset removes it. The slide then follows changes to that value in the theme.
 
-A slide can change to a layout that lacks a placeholder the slide filled. The placeholder's words or picture then stay in place as one of the slide's own objects. The object keeps the placeholder's id, and its `placeholder-layout` names the layout it came from, such as `"placeholder-layout": "title"`. When the slide changes to a layout with a placeholder of that id, the object goes back into it. The object keeps each setting that differs from the layout it came from. A text goes into a text placeholder, and an image or a video into an image or a video placeholder. No other own object goes into a placeholder. When a new layout uses an own object's id for anything else, the object moves to a new id. It then has no `placeholder-layout`.
+A slide can change to a layout that lacks a placeholder the slide filled. When a text placeholder goes away, its words stay under its id. In the slide's override for that id, `placeholder-layout` names the layout they left, as in `"title": { "placeholder-layout": "content-with-header" }`. The words show as that layout's text placeholder, and the override's other changes apply to them. When the override names no layout, or that layout has no text placeholder with that id, the words show in the master's default text box. When an image, video, chart, or table placeholder goes away, what filled it stays in place as one of the slide's own objects. The Markdown table of a chart or a table stays in the .md file under its marker. The object has the placeholder's id, and its own `placeholder-layout` names the layout it left. The slide has no override for that id. When the slide changes to a layout with a placeholder of that id, the words, image, video, chart, or table go back into it. They keep each setting that differs from the layout they left. Words go only into a text placeholder, an image or a video only into an image or a video placeholder, a chart only into a chart placeholder, and a table only into a table placeholder. No other own object goes into a placeholder. When a new layout uses an own object's id for anything else, the object moves to a new id. It then has no `placeholder-layout`.
 
 ## Presentation settings
 
@@ -392,10 +392,10 @@ An audio object's `fade-in` and `fade-out` are in seconds:
 
 ![The play slide drawn by MarkdownPoint](images/audio-and-video-play.png)
 
-With `soundtrack`, one audio file plays through the whole presentation. It has its own fades:
+With `soundtrack`, audio files play in order through the whole presentation. With `fade-in` and `fade-out`, the soundtrack fades in as its first file starts and out before its last one ends:
 
 ```json
-{"file": "media/chord.m4a", "fade-in": 2, "fade-out": 3}
+{"files": ["media/chord.m4a", "media/low-chord.m4a"], "fade-in": 2, "fade-out": 3}
 ```
 
 ## 3D

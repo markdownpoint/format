@@ -2870,7 +2870,7 @@
                 "additionalProperties": false
               },
               "render-effects": {
-                "description": "The slide's two render effects. One is a fast estimate of the light that bounces between surfaces. The other is a fast estimate of the World's light that is blocked where surfaces meet. Both are set on the slide's camera. Motion blur is set there too. In Cinema 4D's Render Settings, the two effects are Global Illumination and Ambient Occlusion. The effects show wherever the 3D layer shows. Only surfaces in view bounce light. A shadow catcher or a floor bounces none. An override changes only the settings it gives. A setting it leaves out uses the inherited camera's value. To turn an effect off, an override gives it `false`.",
+                "description": "The slide's two render effects. One is a fast estimate of the light that bounces between surfaces. The other is a fast estimate of the World's light that is blocked where surfaces meet. Both are set on the slide's camera. Motion blur is set there too. In Cinema 4D's Render Settings, the two effects are Global Illumination and Ambient Occlusion. The effects show wherever the 3D layer shows. A floor's reflection shows neither. Only surfaces in view bounce light. A shadow catcher or a floor bounces none. An override changes only the settings it gives. A setting it leaves out uses the inherited camera's value. To turn an effect off, an override gives it `false`.",
                 "type": "object",
                 "properties": {
                   "global-illumination": {
@@ -4268,7 +4268,7 @@
                 "$ref": "#/definitions/object.name"
               },
               "position": {
-                "description": "Where the object is in the 3D space. Y is up. It places a model's origin, or the center of a light, the camera, or a shadow catcher. A floor's position is its height. It is written as y. A floor is level and goes on without end. Like a shadow catcher, a floor shows only the shadows cast on it and hides the 3D objects behind it. A floor that doesn't have or inherit a `position` is at the slide's bottom edge.",
+                "description": "Where the object is in the 3D space. Y is up. It places a model's origin, or the center of a light, the camera, or a shadow catcher. A floor's position is its height. It is written as y. A floor is level and goes on without end. It shows only its reflection and the shadows cast on it. Like a shadow catcher, it hides the 3D objects behind it. A floor that doesn't have or inherit a `position` is at the slide's bottom edge.",
                 "type": "object",
                 "properties": {
                   "y": {
@@ -4294,6 +4294,24 @@
               },
               "shadow-color": {
                 "$ref": "#/definitions/object.shadow-color"
+              },
+              "reflection": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "How strongly a floor reflects the models above it and the texts above it that have a 3D `model`. At 0, it reflects nothing. The floor's shadows are drawn over its reflection, and its `opacity` fades both."
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "How much a floor's reflection blurs. At 0, the reflection is sharp."
+              },
+              "reach": {
+                "type": "number",
+                "minimum": 0.000001,
+                "maximum": 1000000000000000000,
+                "description": "How high in canvas units a point can be above a floor and still show in its reflection. A point's reflection fades linearly from full at the floor to none at this height."
               }
             },
             "required": [
