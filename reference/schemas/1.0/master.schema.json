@@ -1984,7 +1984,7 @@
                   "nonzero",
                   "evenodd"
                 ],
-                "description": "Which areas of a self-crossing path the fill covers. A path used as a mask clips to the same areas."
+                "description": "Which areas the fill covers where the path crosses or overlaps itself. With `evenodd`, an area the path goes around twice is left empty. With `nonzero`, that area is filled unless the path goes around it once in each direction. A path used as a mask clips to the same areas."
               },
               "use-as-mask": {
                 "$ref": "#/definitions/object.use-as-mask"
@@ -4299,19 +4299,19 @@
                 "type": "number",
                 "minimum": 0,
                 "maximum": 1,
-                "description": "How strongly a floor reflects the models above it and the texts above it that have a 3D `model`. At 0, it reflects nothing. The floor's shadows are drawn over its reflection, and its `opacity` fades both."
+                "description": "How strongly a floor reflects the models above it and the texts above it that have a 3D `model`. At 0, it reflects nothing. The reflection has this strength where the camera looks along the floor and 4% of it where the camera looks straight down. The floor's shadows are drawn over its reflection, and its `opacity` fades both."
               },
               "roughness": {
                 "type": "number",
                 "minimum": 0,
                 "maximum": 1,
-                "description": "How much a floor's reflection blurs. At 0, the reflection is sharp."
+                "description": "How much a floor's reflection blurs. It blurs as much where a point touches the floor as it does higher up. At 0, the reflection is sharp."
               },
               "reach": {
                 "type": "number",
                 "minimum": 0.000001,
                 "maximum": 1000000000000000000,
-                "description": "How high in canvas units a point can be above a floor and still show in its reflection. A point's reflection fades linearly from full at the floor to none at this height."
+                "description": "How high in canvas units a point can be above a floor and still show in the floor's reflection. A point's reflection fades from full at the floor to none at this height. It fades fastest near the floor and is a quarter as strong halfway up."
               }
             },
             "required": [
@@ -4367,7 +4367,7 @@
           }
         ]
       },
-      "description": "The master's objects, back to front. They are behind a layout's and a slide's objects, except any that a layout or a slide lists by id. When the camera or the World is left out, the master still has it at its defaults."
+      "description": "The master's objects in back-to-front order. They are behind a layout's and a slide's objects, except any that a layout or a slide lists by id. When the camera or the World is left out, the master still has it at its defaults."
     },
     "text": {
       "type": "object",

@@ -2005,7 +2005,7 @@
                     ]
                   }
                 ],
-                "description": "Which areas of a self-crossing path the fill covers. A path used as a mask clips to the same areas."
+                "description": "Which areas the fill covers where the path crosses or overlaps itself. With `evenodd`, an area the path goes around twice is left empty. With `nonzero`, that area is filled unless the path goes around it once in each direction. A path used as a mask clips to the same areas."
               },
               "trim": {
                 "anyOf": [
@@ -2798,7 +2798,7 @@
                     "maximum": 1
                   }
                 ],
-                "description": "How strongly a floor reflects the models above it and the texts above it that have a 3D `model`. At 0, it reflects nothing. The floor's shadows are drawn over its reflection, and its `opacity` fades both."
+                "description": "How strongly a floor reflects the models above it and the texts above it that have a 3D `model`. At 0, it reflects nothing. The reflection has this strength where the camera looks along the floor and 4% of it where the camera looks straight down. The floor's shadows are drawn over its reflection, and its `opacity` fades both."
               },
               "roughness": {
                 "anyOf": [
@@ -2811,7 +2811,7 @@
                     "maximum": 1
                   }
                 ],
-                "description": "How much a floor's reflection blurs. At 0, the reflection is sharp."
+                "description": "How much a floor's reflection blurs. It blurs as much where a point touches the floor as it does higher up. At 0, the reflection is sharp."
               },
               "reach": {
                 "anyOf": [
@@ -2822,10 +2822,10 @@
                     "type": "number",
                     "minimum": 0.000001,
                     "maximum": 1000000000000000000,
-                    "description": "How high in canvas units a point can be above a floor and still show in its reflection. A point's reflection fades linearly from full at the floor to none at this height."
+                    "description": "How high in canvas units a point can be above a floor and still show in the floor's reflection. A point's reflection fades from full at the floor to none at this height. It fades fastest near the floor and is a quarter as strong halfway up."
                   }
                 ],
-                "description": "How high in canvas units a point can be above a floor and still show in its reflection. A point's reflection fades linearly from full at the floor to none at this height."
+                "description": "How high in canvas units a point can be above a floor and still show in the floor's reflection. A point's reflection fades from full at the floor to none at this height. It fades fastest near the floor and is a quarter as strong halfway up."
               },
               "environment": {
                 "anyOf": [
@@ -4080,7 +4080,7 @@
                       "nonzero",
                       "evenodd"
                     ],
-                    "description": "Which areas of a self-crossing path the fill covers. A path used as a mask clips to the same areas."
+                    "description": "Which areas the fill covers where the path crosses or overlaps itself. With `evenodd`, an area the path goes around twice is left empty. With `nonzero`, that area is filled unless the path goes around it once in each direction. A path used as a mask clips to the same areas."
                   },
                   "use-as-mask": {
                     "$ref": "#/definitions/object.use-as-mask"
@@ -5959,19 +5959,19 @@
                     "type": "number",
                     "minimum": 0,
                     "maximum": 1,
-                    "description": "How strongly a floor reflects the models above it and the texts above it that have a 3D `model`. At 0, it reflects nothing. The floor's shadows are drawn over its reflection, and its `opacity` fades both."
+                    "description": "How strongly a floor reflects the models above it and the texts above it that have a 3D `model`. At 0, it reflects nothing. The reflection has this strength where the camera looks along the floor and 4% of it where the camera looks straight down. The floor's shadows are drawn over its reflection, and its `opacity` fades both."
                   },
                   "roughness": {
                     "type": "number",
                     "minimum": 0,
                     "maximum": 1,
-                    "description": "How much a floor's reflection blurs. At 0, the reflection is sharp."
+                    "description": "How much a floor's reflection blurs. It blurs as much where a point touches the floor as it does higher up. At 0, the reflection is sharp."
                   },
                   "reach": {
                     "type": "number",
                     "minimum": 0.000001,
                     "maximum": 1000000000000000000,
-                    "description": "How high in canvas units a point can be above a floor and still show in its reflection. A point's reflection fades linearly from full at the floor to none at this height."
+                    "description": "How high in canvas units a point can be above a floor and still show in the floor's reflection. A point's reflection fades from full at the floor to none at this height. It fades fastest near the floor and is a quarter as strong halfway up."
                   }
                 },
                 "required": [
@@ -5984,7 +5984,7 @@
           }
         ]
       },
-      "description": "The layout's objects, back to front. Each entry is an object's id or a record. The layout's own objects are written out, and a master object is listed by its id. A master object the layout doesn't name is behind them all. An id listed twice is refused, and one the master doesn't have is ignored with a warning."
+      "description": "The layout's objects in back-to-front order. Each entry is an object's id or a record. The layout's own objects are written out, and a master object is listed by its id. A master object the layout doesn't name is behind them all. An id listed twice is refused, and one the master doesn't have is ignored with a warning."
     },
     "text": {
       "type": "object",
@@ -9297,7 +9297,7 @@
     },
     "object.placeholder": {
       "type": "boolean",
-      "description": "Whether a layout's text, image, video, chart, or table is a placeholder."
+      "description": "Whether a layout's text, image, video, chart, or table is a placeholder. A slide can fill an image, video, chart, or table placeholder with any of the four. While the slide leaves it empty, the placeholder's type sets what it shows as the slide is edited. For an image or a video, the slide's override of the placeholder has a `file`. For a chart or a table, the override has a `type`, and the Markdown table is under the placeholder's marker. Without a `file` or a `type`, the Markdown table fills a chart placeholder as a chart and a table placeholder as a table. What fills the placeholder is placed in the placeholder's frame. It uses each of the placeholder's keys that apply to its own type. A table that fills an image, video, or chart placeholder divides the frame's width among its columns and its height among its rows, unless the slide's override gives `column-widths` or `min-row-heights`. A chart, an image, or a video that fills a table placeholder is as wide as the placeholder's `column-widths` and as tall as its `min-row-heights`. Without `column-widths`, it is as wide as three columns of the default width. Without `min-row-heights`, it is three rows of 48 canvas units tall."
     },
     "object.point-of-interest": {
       "type": "object",

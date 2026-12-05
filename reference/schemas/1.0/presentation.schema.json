@@ -2309,7 +2309,7 @@
                           ]
                         }
                       ],
-                      "description": "Which areas of a self-crossing path the fill covers. A path used as a mask clips to the same areas."
+                      "description": "Which areas the fill covers where the path crosses or overlaps itself. With `evenodd`, an area the path goes around twice is left empty. With `nonzero`, that area is filled unless the path goes around it once in each direction. A path used as a mask clips to the same areas."
                     },
                     "trim": {
                       "anyOf": [
@@ -3102,7 +3102,7 @@
                           "maximum": 1
                         }
                       ],
-                      "description": "How strongly a floor reflects the models above it and the texts above it that have a 3D `model`. At 0, it reflects nothing. The floor's shadows are drawn over its reflection, and its `opacity` fades both."
+                      "description": "How strongly a floor reflects the models above it and the texts above it that have a 3D `model`. At 0, it reflects nothing. The reflection has this strength where the camera looks along the floor and 4% of it where the camera looks straight down. The floor's shadows are drawn over its reflection, and its `opacity` fades both."
                     },
                     "roughness": {
                       "anyOf": [
@@ -3115,7 +3115,7 @@
                           "maximum": 1
                         }
                       ],
-                      "description": "How much a floor's reflection blurs. At 0, the reflection is sharp."
+                      "description": "How much a floor's reflection blurs. It blurs as much where a point touches the floor as it does higher up. At 0, the reflection is sharp."
                     },
                     "reach": {
                       "anyOf": [
@@ -3126,10 +3126,10 @@
                           "type": "number",
                           "minimum": 0.000001,
                           "maximum": 1000000000000000000,
-                          "description": "How high in canvas units a point can be above a floor and still show in its reflection. A point's reflection fades linearly from full at the floor to none at this height."
+                          "description": "How high in canvas units a point can be above a floor and still show in the floor's reflection. A point's reflection fades from full at the floor to none at this height. It fades fastest near the floor and is a quarter as strong halfway up."
                         }
                       ],
-                      "description": "How high in canvas units a point can be above a floor and still show in its reflection. A point's reflection fades linearly from full at the floor to none at this height."
+                      "description": "How high in canvas units a point can be above a floor and still show in the floor's reflection. A point's reflection fades from full at the floor to none at this height. It fades fastest near the floor and is a quarter as strong halfway up."
                     },
                     "environment": {
                       "anyOf": [
@@ -3164,6 +3164,13 @@
                     },
                     "placeholder-layout": {
                       "$ref": "#/definitions/object.placeholder-layout"
+                    },
+                    "type": {
+                      "enum": [
+                        "chart",
+                        "table"
+                      ],
+                      "description": "What kind of object it is. Only a master has the camera and the World. A layout or a slide changes them through its overrides. A slide's override has a `type` only to fill an image, video, chart, or table placeholder with a chart or a table. That `type` is `chart` or `table`, and the Markdown table is under the placeholder's marker. An override with a `type` can't have a `file`. A `type` equal to the placeholder's own is allowed and changes nothing. A `chart` or `table` type on any other inherited object is ignored with a warning."
                     }
                   },
                   "additionalProperties": false
@@ -4373,7 +4380,7 @@
                             "nonzero",
                             "evenodd"
                           ],
-                          "description": "Which areas of a self-crossing path the fill covers. A path used as a mask clips to the same areas."
+                          "description": "Which areas the fill covers where the path crosses or overlaps itself. With `evenodd`, an area the path goes around twice is left empty. With `nonzero`, that area is filled unless the path goes around it once in each direction. A path used as a mask clips to the same areas."
                         },
                         "use-as-mask": {
                           "$ref": "#/definitions/object.use-as-mask"
@@ -6166,19 +6173,19 @@
                           "type": "number",
                           "minimum": 0,
                           "maximum": 1,
-                          "description": "How strongly a floor reflects the models above it and the texts above it that have a 3D `model`. At 0, it reflects nothing. The floor's shadows are drawn over its reflection, and its `opacity` fades both."
+                          "description": "How strongly a floor reflects the models above it and the texts above it that have a 3D `model`. At 0, it reflects nothing. The reflection has this strength where the camera looks along the floor and 4% of it where the camera looks straight down. The floor's shadows are drawn over its reflection, and its `opacity` fades both."
                         },
                         "roughness": {
                           "type": "number",
                           "minimum": 0,
                           "maximum": 1,
-                          "description": "How much a floor's reflection blurs. At 0, the reflection is sharp."
+                          "description": "How much a floor's reflection blurs. It blurs as much where a point touches the floor as it does higher up. At 0, the reflection is sharp."
                         },
                         "reach": {
                           "type": "number",
                           "minimum": 0.000001,
                           "maximum": 1000000000000000000,
-                          "description": "How high in canvas units a point can be above a floor and still show in its reflection. A point's reflection fades linearly from full at the floor to none at this height."
+                          "description": "How high in canvas units a point can be above a floor and still show in the floor's reflection. A point's reflection fades from full at the floor to none at this height. It fades fastest near the floor and is a quarter as strong halfway up."
                         }
                       },
                       "required": [
@@ -6191,7 +6198,7 @@
                 }
               ]
             },
-            "description": "The slide's objects, back to front. Each entry is an object's id or a record. The slide's own objects are written out, and an inherited one is listed by its id. An inherited one the list doesn't name is behind them all. An id listed twice is refused, and one the slide doesn't inherit is ignored with a warning."
+            "description": "The slide's objects in back-to-front order. Each entry is an object's id or a record. The slide's own objects are written out, and an inherited one is listed by its id. An inherited one the list doesn't name is behind them all. An id listed twice is refused, and one the slide doesn't inherit is ignored with a warning."
           },
           "initial": {
             "type": "object",
@@ -10285,7 +10292,7 @@
           "$ref": "#/definitions/layout-key"
         }
       ],
-      "description": "The layout whose placeholder had a slide's words, image, video, chart, or table. When the slide's layout or theme changes and a filled text placeholder goes away, its words stay under its id. The slide's override for that id names the layout they left. The words show as that layout's text placeholder, and the override's other changes apply to them. When the override names no layout, or that layout has no text placeholder with that id, the words show in the master's default text box. When the slide's layout or master has an object with that id that isn't a text placeholder, the words show, and that object shows unless it is removed from the slide. That object shows exactly as the theme defines it. It can't be changed on the slide. It is changed in the layout or master. The override's other changes still apply to the words. In the slide's animation and its line ends, that id names the words. The words paint where the slide's `objects` lists that id. When an image, video, chart, or table placeholder goes away, what filled it stays in place as one of the slide's own objects. The Markdown table of a chart or a table stays under its marker. The object has the placeholder's id, and its own `placeholder-layout` names the layout it left. The slide has no override for that id. When the layout or theme changes again and the slide's layout has a placeholder with that id, the words, image, video, chart, or table go back into it. Words go only into a text placeholder, an image or a video only into an image or a video placeholder, a chart only into a chart placeholder, and a table only into a table placeholder."
+      "description": "The layout whose placeholder had a slide's words, image, video, chart, or table. When the slide's layout or theme changes and a filled text placeholder goes away, its words stay under its id. The slide's override for that id names the layout they left. The words show as that layout's text placeholder, and the override's other changes apply to them. When the override names no layout, or that layout has no text placeholder with that id, the words show in the master's default text box. When the slide's layout or master has an object with that id that isn't a text placeholder, the words show, and that object shows unless it is removed from the slide. That object shows exactly as the theme defines it. It can't be changed on the slide. It is changed in the layout or master. The override's other changes still apply to the words. In the slide's animation and its line ends, that id names the words. The words paint where the slide's `objects` lists that id. When the slide's layout or theme changes, what filled an image, video, chart, or table placeholder goes into the new layout's placeholder with the same id if that placeholder is any of the four. Otherwise, what filled the old placeholder stays in place as one of the slide's own objects. The Markdown table of a chart or a table stays under its marker. The object has the placeholder's id, and its own `placeholder-layout` names the layout it left. The slide has no override for that id. When the layout or theme changes again and the slide's layout has a placeholder with that id, the words, image, video, chart, or table go back into it. Words go only into a text placeholder. An image, a video, a chart, or a table goes into any placeholder but a text one."
     },
     "object.point-of-interest": {
       "type": "object",
@@ -11050,7 +11057,7 @@
             "built-from": {
               "type": "string",
               "pattern": "^markdownpoint\\/text-model\\/[0-9]+:sha256:[0-9a-f]{64}(?![\\s\\S])",
-              "description": "The fingerprint of what the GLB was built from. It is written as `markdownpoint/text-model/<rule>:sha256:<hex>`. With 25 as its `<rule>`, it ends with the SHA-256 of a record of the text's words, the values of the fields they show, the presentation's `locale`, the family of each font role the words use and all the theme's files for that family, and the text's style and layout. The record is written according to RFC 8785's JSON Canonicalization Scheme. A reader that doesn't know the rule draws the text flat."
+              "description": "The fingerprint of what the GLB was built from. It is written as `markdownpoint/text-model/<rule>:sha256:<hex>`. With 27 as its `<rule>`, it ends with the SHA-256 of a record of the text's words, the values of the fields they show, the presentation's `locale`, the family of each font role the words use and all the theme's files for that family, and the text's style and layout. The record is written according to RFC 8785's JSON Canonicalization Scheme. A reader that doesn't know the rule draws the text flat."
             }
           },
           "required": [

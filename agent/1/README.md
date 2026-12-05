@@ -275,8 +275,8 @@ fields depend on its `source`:
   `text-overflow-unchecked` come only from the app.
 
 An issue about one object names it by `objectId`. An issue about several
-objects names them by `objectIds`, back to front as the slide paints them. No
-issue has both.
+objects names them by `objectIds` from back to front as the slide paints them.
+No issue has both.
 
 A refused value of a key with a code of its own has that code, such as
 `invalid-layout` for a slide's `layout`, `invalid-locale` for the

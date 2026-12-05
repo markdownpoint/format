@@ -106,7 +106,7 @@ A new slide needs both its marker and its entry. To delete or rename a slide, ch
 
 ## Text
 
-`<!-- text: id -->` starts an object's text. The text continues until the next marker. Here `eyebrow`, `title`, and `body` are placeholders from the slide's layout. For any other object, the id is its id in the .mdpoint file. Shapes, tables, and charts get their text the same way.
+`<!-- text: id -->` starts an object's text. The text continues until the next marker. Here `eyebrow`, `title`, and `body` are placeholders from the slide's layout. For any other object, the id is its id in the .mdpoint file. Shapes, tables, and charts get their text the same way. A Markdown table under the id of an image or a video placeholder fills it only when the slide's override in the .mdpoint file sets `type` to `chart` or `table`. Otherwise, the table shows in the master's default text box.
 
 Paragraphs are separated by one or more blank lines. An empty paragraph is a line that starts with `<br>` and has only spaces or tabs after it. It has a blank line before and after it. Two `<br>` lines in a row with nothing else are one empty line with a line break. Blank lines right after a marker or before the next marker are only separators. A Markdown formatter can add or remove them without changing the slide. A code block that is never closed runs to the end of the file. Its blank lines are part of its code, except a blank last line of the file.
 
@@ -281,7 +281,7 @@ A code block can also be in a quote or a list item. It ends at its closing fence
 
 A character reference is read as the character it names. `&amp;` is `&`, and `&copy;` and `&#169;` are both `©`. In code, a reference shows as written. Anywhere else, put a backslash before the `&` to keep the reference as written: `\&amp;`. MarkdownPoint writes that backslash when you type a reference in the app.
 
-In a list item, each tab at the start of a line is read as the spaces up to the next multiple of four columns. MarkdownPoint writes every tab in an item's words as `&#9;`. A tab or four spaces at the start of a paragraph would start a code block, and spaces after a list item's marker would belong to the marker. In those places, MarkdownPoint writes the first tab or space as `&#9;` or `&#32;`.
+In a list item, each tab at the start of a line is read as the spaces up to the next multiple of four columns. MarkdownPoint writes every tab in an item's words as `&#9;`. A tab or four spaces at the start of a paragraph would start a code block, and spaces after a list item's marker would belong to the marker. Right after a list, a paragraph indented as far as the last item's text would become part of that item. In those places, MarkdownPoint writes the first tab or space as `&#9;` or `&#32;`.
 
 ### Where it differs from CommonMark
 
