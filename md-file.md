@@ -283,6 +283,8 @@ A character reference is read as the character it names. `&amp;` is `&`, and `&c
 
 In a list item, each tab at the start of a line is read as the spaces up to the next multiple of four columns. MarkdownPoint writes every tab in an item's words as `&#9;`. A tab or four spaces at the start of a paragraph would start a code block, and spaces after a list item's marker would belong to the marker. Right after a list, a paragraph indented as far as the last item's text would become part of that item. In those places, MarkdownPoint writes the first tab or space as `&#9;` or `&#32;`.
 
+Spaces at the end of a list's last item and at either end of a heading are dropped when the file is read. Nonbreaking spaces and other kinds of space are dropped there too. MarkdownPoint writes only the outermost space as a reference at the end of every list item and at each end of a heading. A space is written `&#32;`, and a nonbreaking space `&nbsp;`.
+
 ### Where it differs from CommonMark
 
 Bold and italic follow CommonMark except in one way. In CommonMark, a run of `*` between punctuation and a letter or a digit can open only when the letter or digit follows it, and close only when the letter or digit comes before it. In MarkdownPoint, such a run can both open and close. So `**C++**17` is read as a bold “C++” followed by “17”, and `**Note:**This` as a bold “Note:” followed by “This”. In CommonMark, the asterisks in both stay as written.

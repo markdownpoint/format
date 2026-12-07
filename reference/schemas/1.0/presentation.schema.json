@@ -3170,7 +3170,7 @@
                         "chart",
                         "table"
                       ],
-                      "description": "What kind of object it is. Only a master has the camera and the World. A layout or a slide changes them through its overrides. A slide's override has a `type` only to fill an image, video, chart, or table placeholder with a chart or a table. That `type` is `chart` or `table`, and the Markdown table is under the placeholder's marker. An override with a `type` can't have a `file`. A `type` equal to the placeholder's own is allowed and changes nothing. A `chart` or `table` type on any other inherited object is ignored with a warning."
+                      "description": "What kind of object it is. Only a master has the camera and the World. A layout or a slide changes them through its overrides. In a slide's override, `type` can be `chart` or `table`. An image, video, chart, or table placeholder is then filled with a chart or a table. The Markdown table is under the placeholder's marker. On any other inherited object, the `type` is ignored with a warning. `chart` on a chart placeholder or `table` on a table placeholder changes nothing. The `type` is an error when the override's `file` is an image or video file. In a 1.0 file, any `type` but `chart` or `table` in a slide's override is an error, and any `type` in a layout's override is too. A later minor version can allow `type` in other overrides and with other values."
                     }
                   },
                   "additionalProperties": false
@@ -11057,7 +11057,7 @@
             "built-from": {
               "type": "string",
               "pattern": "^markdownpoint\\/text-model\\/[0-9]+:sha256:[0-9a-f]{64}(?![\\s\\S])",
-              "description": "The fingerprint of what the GLB was built from. It is written as `markdownpoint/text-model/<rule>:sha256:<hex>`. With 27 as its `<rule>`, it ends with the SHA-256 of a record of the text's words, the values of the fields they show, the presentation's `locale`, the family of each font role the words use and all the theme's files for that family, and the text's style and layout. The record is written according to RFC 8785's JSON Canonicalization Scheme. A reader that doesn't know the rule draws the text flat."
+              "description": "The fingerprint of what the GLB was built from. It is written as `markdownpoint/text-model/<rule>:sha256:<hex>`. With 28 as its `<rule>`, it ends with the SHA-256 of a record of the text's words, the values of the fields they show, the presentation's `locale`, the family of each font role the words use and all the theme's files for that family, and the text's style and layout. The record is written according to RFC 8785's JSON Canonicalization Scheme. A reader that doesn't know the rule draws the text flat."
             }
           },
           "required": [

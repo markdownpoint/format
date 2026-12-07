@@ -59,9 +59,17 @@ description says how to add, move, or remove a slide, and how an edit names a
 theme file by `themeFile`. One request is one Undo
 step. When the app refuses it with `refused`, `validation-failed`, or
 `conflict`, nothing changed. Its answer gives
-each part it touched as the file now spells it, the `issues` the request
+each part the request touched as MarkdownPoint writes it now, the `issues` the request
 brought in with every `text-overflow` and `text-hidden` warning standing on the
-slides it edited, and those it `cleared`. Take the next `old` from there. While
+slides it edited, and those it `cleared`. A part can differ from what the edits
+wrote. Copy the next edit's `old` from the part. Where MarkdownPoint writes the deck's
+Markdown, an object's words, or the notes another way, a `respelled-markdown`
+warning quotes both spellings. For example, `>600` is a quote in Markdown, and
+MarkdownPoint writes it as `> 600`. To show the `>` itself, write `\>600`. In a
+chart's numbers, a period always marks decimals. MarkdownPoint removes the
+commas or spaces that group the digits by threes. It writes `1,920` as `1920`
+and doesn't warn about that change alone. It warns when it writes `0,125` as
+`0125`. While
 MarkdownPoint can't read or save the presentation's files on disk, a call that
 edits the presentation's parts lands and waits in the window unsaved. When
 MarkdownPoint replaces those edits on a slide with a change made on disk, the
@@ -120,8 +128,8 @@ error stops it.
 | `validation-failed` | Errors stopped the request. From `files_edit`, `issues` lists what the edits would bring in, their errors among them. A `files_edit` call that edits the presentation's parts stops only on the errors its description names. It lands with any other error its edits bring in, such as a slide's own object under an id the slide inherits. Its answer's `issues` give that error. From `files_read`, the files have never read, and `issues` gives the reader's errors. Another request stops on the presentation's errors that keep it from its work. `files_read` lists them. | Fix those errors. Files that have never read take no `files_edit`. Fix them on disk, then read them again. |
 | `unknown-target` | The presentation doesn't exist or no window shows it, or there's no such slide, step, object, theme, layout, or action of Meshy's library. | Read the state again to get the ids. `windows_list` names the presentations that are open. |
 | `conflict` | The author or a collaborator changed what the edits change while they were taken in, the theme's files changed meanwhile, or the slide or theme a command acts on changed while it ran. From `files_edit`, `slideIds` gives the slides where it happened. A conflict only in the deck's part, or in a call that edits the theme, names none. | Read the deck's part again, then the parts of those slides it still lists, or read the theme again. Then retry. |
-| `unavailable` | MarkdownPoint can't be reached or the connection closed. A service it calls isn't answering, such as Meshy, an image provider, or the collaboration service. Or the presentation's files can't be read or saved right now. The message names which. From a `files_edit` call that edits the theme while MarkdownPoint can't read or save the presentation's files, `unreadFiles` says why. | When MarkdownPoint isn't running, start it. `mdpoint` doesn't start it for you. Otherwise, try again later. If the connection closed before MarkdownPoint answered, see “A request with no answer” below. |
-| `timeout` | MarkdownPoint didn't take the connection within 30 seconds, or didn't answer within `MARKDOWNPOINT_CALL_TIMEOUT`. | If MarkdownPoint didn't take the connection, nothing was sent. Check that it's running, then try again. If it didn't answer, see “A request with no answer” below. |
+| `unavailable` | MarkdownPoint can't be reached or the connection closed. A service it calls isn't answering, such as Meshy, an image provider, or the collaboration service. Or the presentation's files can't be read or saved right now. The message names which. From a `files_edit` call that edits the theme while MarkdownPoint can't read or save the presentation's files, `unreadFiles` says why. | When MarkdownPoint isn't running, start it. Otherwise, try again later. If the connection closed before MarkdownPoint answered, see “A request with no answer” below. |
+| `timeout` | MarkdownPoint didn't take the connection within 30 seconds, or didn't answer within `MARKDOWNPOINT_CALL_TIMEOUT`. A call that starts MarkdownPoint gives it 60 seconds to take the connection. | If MarkdownPoint didn't take the connection, nothing was sent. Check that it's running, then try again. If it didn't answer, see “A request with no answer” below. |
 | `too-large` | The request is too large for one call: its size or a range's samples. | Send less at once or lower `sampleRate`. |
 | `busy` | Something that can't run at the same time is in progress. It might be another movie export, the presentation opening or closing, another device's turn to edit it, or your earlier requests to Meshy. | Try again when it's done. |
 | `internal` | Something went wrong inside MarkdownPoint or the command. | Report it with the message. |
@@ -143,6 +151,8 @@ the app's endpoint: a socket on a Mac and a named pipe on Windows. It
 looks for the endpoint in `--endpoint`, then `MARKDOWNPOINT_ENDPOINT`, then in
 the app's state folder. The app records it there. The state folder is
 `MARKDOWNPOINT_STATE_DIR` when that is set. `mdpoint --help` lists them.
+A call that needs MarkdownPoint starts it when it isn't running, unless
+`--endpoint` or `MARKDOWNPOINT_ENDPOINT` names the endpoint.
 
 ### Issues
 
@@ -305,7 +315,7 @@ leaves issues out, an `issue-count-limit` warning from `folder` says how
 many. The warning has no `path`. Issues found later, such as a slide's or
 a layout's, are listed after the read's issues. None of them is left out.
 
-`literal-color-role` and `literal-text-style` come only from `files_edit`.
+`literal-color-role`, `literal-text-style`, and `respelled-markdown` come only from `files_edit`.
 
 The codes an issue can have:
 
@@ -315,10 +325,11 @@ The codes an issue can have:
 | Something needed that is missing | `missing-alt`, `missing-font`, `missing-frontmatter`, `missing-key`, `missing-marker-line-break`, `missing-media`, `missing-slide`, `missing-slide-marker`, `missing-text`, `missing-text-block`, `missing-theme-master` |
 | Something given twice | `duplicate-notes-block`, `duplicate-object-id`, `duplicate-paragraph-id`, `duplicate-section-marker`, `duplicate-slide-marker`, `duplicate-text-block` |
 | A name that nothing defines | `unknown-action`, `unknown-brand-color`, `unknown-category`, `unknown-color-role`, `unknown-constraint-node`, `unknown-field`, `unknown-key`, `unknown-layout`, `unknown-link-slide`, `unknown-object`, `unknown-paragraph`, `unknown-parent-node`, `unknown-scheme`, `unknown-text-style` |
-| Something that can't be read, resolved, matched, or played | `area-point-limit`, `block-length-limit`, `camera-spring-unsettled`, `chart-cell-no-value`, `issue-count-limit`, `loop-start-past-end`, `loops-misaligned`, `render-failed`, `repeat-count-limit`, `repeat-shares-click`, `stride-with-loop`, `table-cell-limit`, `unclosed-code-block`, `unclosed-frontmatter`, `unreadable-files`, `unreadable-themes`, `unresolved-field`, `unresolved-line-end`, `unsupported-date-locale` |
+| Something that can't be read, resolved, matched, or played | `area-point-limit`, `block-length-limit`, `camera-spring-unsettled`, `chart-cell-no-value`, `issue-count-limit`, `loop-start-past-end`, `loops-misaligned`, `render-failed`, `repeat-count-limit`, `repeat-shares-click`, `stride-with-loop`, `table-cell-limit`, `unclosed-code-block`, `unclosed-frontmatter`, `unreadable-files`, `unreadable-themes`, `unresolved-field`, `unresolved-line-end`, `unsupported-date-locale`, `unsupported-markdown` |
 | Two parts that disagree, or something in a place where it isn't allowed | `clashing-curves`, `clashing-keyframes`, `clashing-motion-paths`, `exit-joins-entrance`, `file-spelling-mismatch`, `id-mismatch`, `inherited-id-collision`, `marker-outside-slide`, `media-type-mismatch`, `merge-conflict`, `picture-out-of-date`, `slide-outside-section`, `text-outside-block` |
 | Content written by a theme, a newer version, or another program, or left by an interrupted layout move | `generation-in-theme`, `interrupted-layout-move`, `newer-major-version`, `newer-minor-content`, `rounded-number`, `text-model-in-theme` |
 | Objects that a slide can't contain together | `3d-parent-cycle`, `aim-cycle`, `group-depth-limit`, `group-order`, `group-parent-cycle`, `object-count-limit` |
-| A key or a value that its object can't have there | `built-from-without-source`, `camera-outside-master`, `color-needs-svg`, `delivery-with-text-path`, `effect-size-limit`, `extra-table-lengths`, `extrusion-with-text-path`, `generation-with-source`, `ignored-animation`, `ignored-animation-value`, `ignored-key`, `ignored-override`, `ignored-override-value`, `ignored-text-block`, `link-letters-out-of-place`, `mask-without-group`, `reserved-camera-id`, `reserved-world-id`, `world-outside-master` |
+| A key or a value that its object can't have there | `built-from-without-source`, `camera-outside-master`, `color-needs-svg`, `delivery-with-text-path`, `effect-size-limit`, `extra-table-lengths`, `extrusion-with-text-path`, `generation-with-source`, `ignored-animation`, `ignored-animation-value`, `ignored-key`, `ignored-override`, `ignored-override-value`, `ignored-text-block`, `link-letters-out-of-place`, `mask-without-group`, `reserved-camera-id`, `reserved-world-id`, `unescaped-backslash`, `world-outside-master` |
 | A value an edit writes out where the theme has a name for it | `literal-color-role`, `literal-text-style` |
-| What the rendered slide shows | `image-enlarged`, `low-text-contrast`, `right-to-left-on-path`, `text-hidden`, `text-overflow`, `text-overflow-unchecked` |
+| Markdown that an edit writes and MarkdownPoint spells another way | `respelled-markdown` |
+| What the rendered slide shows | `image-enlarged`, `low-text-contrast`, `right-to-left-on-path`, `text-direction-mismatch`, `text-hidden`, `text-overflow`, `text-overflow-unchecked` |

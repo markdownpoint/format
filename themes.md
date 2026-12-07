@@ -41,6 +41,8 @@ For a title placeholder, the layout sets its position and text style. Each slide
     "image-text-with-header",
     "image",
     "image-with-header",
+    "two-images-with-header",
+    "three-images-with-header",
     "solid-color",
     "blank"
   ],
