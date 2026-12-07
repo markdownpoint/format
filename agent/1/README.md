@@ -55,13 +55,14 @@ holds. A slide's part comes with what the app works out of it, such as
 where each object is drawn. `files_edit` replaces an exact `old` text in a part
 with `new`. Each `old` occurs exactly once in its part as the request's edits
 before it leave the part. An empty `old` writes a part that is empty now. `files_edit`'s
-description says how to add, move, or remove a slide, and how an edit names a
-theme file by `themeFile`. One request is one Undo
+description says how to add or move a slide, and how an edit names a theme
+file by `themeFile`. To delete slides, run the command `delete-slide` with their ids. One request is one Undo
 step. When the app refuses it with `refused`, `validation-failed`, or
 `conflict`, nothing changed. Its answer gives
 each part the request touched as MarkdownPoint writes it now, the `issues` the request
 brought in with every `text-overflow` and `text-hidden` warning standing on the
-slides it edited, and those it `cleared`. A part can differ from what the edits
+slides it edited, and those it `cleared`. The answer's `removed` gives the ids of the slides the
+request deleted. A part can differ from what the edits
 wrote. Copy the next edit's `old` from the part. Where MarkdownPoint writes the deck's
 Markdown, an object's words, or the notes another way, a `respelled-markdown`
 warning quotes both spellings. For example, `>600` is a quote in Markdown, and
@@ -128,7 +129,7 @@ error stops it.
 | `validation-failed` | Errors stopped the request. From `files_edit`, `issues` lists what the edits would bring in, their errors among them. A `files_edit` call that edits the presentation's parts stops only on the errors its description names. It lands with any other error its edits bring in, such as a slide's own object under an id the slide inherits. Its answer's `issues` give that error. From `files_read`, the files have never read, and `issues` gives the reader's errors. Another request stops on the presentation's errors that keep it from its work. `files_read` lists them. | Fix those errors. Files that have never read take no `files_edit`. Fix them on disk, then read them again. |
 | `unknown-target` | The presentation doesn't exist or no window shows it, or there's no such slide, step, object, theme, layout, or action of Meshy's library. | Read the state again to get the ids. `windows_list` names the presentations that are open. |
 | `conflict` | The author or a collaborator changed what the edits change while they were taken in, the theme's files changed meanwhile, or the slide or theme a command acts on changed while it ran. From `files_edit`, `slideIds` gives the slides where it happened. A conflict only in the deck's part, or in a call that edits the theme, names none. | Read the deck's part again, then the parts of those slides it still lists, or read the theme again. Then retry. |
-| `unavailable` | MarkdownPoint can't be reached or the connection closed. A service it calls isn't answering, such as Meshy, an image provider, or the collaboration service. Or the presentation's files can't be read or saved right now. The message names which. From a `files_edit` call that edits the theme while MarkdownPoint can't read or save the presentation's files, `unreadFiles` says why. | When MarkdownPoint isn't running, start it. Otherwise, try again later. If the connection closed before MarkdownPoint answered, see “A request with no answer” below. |
+| `unavailable` | MarkdownPoint can't be reached or the connection closed. A service it calls isn't answering, such as Meshy, an image provider, or the collaboration service. Or the presentation's files can't be read or saved right now. Or the command runs in a sandbox where MarkdownPoint can't start. The message names which. From a `files_edit` call that edits the theme while MarkdownPoint can't read or save the presentation's files, `unreadFiles` says why. | In a sandbox where MarkdownPoint can't start, run the command outside it. When MarkdownPoint isn't running, start it. Otherwise, try again later. If the connection closed before MarkdownPoint answered, see “A request with no answer” below. |
 | `timeout` | MarkdownPoint didn't take the connection within 30 seconds, or didn't answer within `MARKDOWNPOINT_CALL_TIMEOUT`. A call that starts MarkdownPoint gives it 60 seconds to take the connection. | If MarkdownPoint didn't take the connection, nothing was sent. Check that it's running, then try again. If it didn't answer, see “A request with no answer” below. |
 | `too-large` | The request is too large for one call: its size or a range's samples. | Send less at once or lower `sampleRate`. |
 | `busy` | Something that can't run at the same time is in progress. It might be another movie export, the presentation opening or closing, another device's turn to edit it, or your earlier requests to Meshy. | Try again when it's done. |
@@ -315,7 +316,7 @@ leaves issues out, an `issue-count-limit` warning from `folder` says how
 many. The warning has no `path`. Issues found later, such as a slide's or
 a layout's, are listed after the read's issues. None of them is left out.
 
-`literal-color-role`, `literal-text-style`, and `respelled-markdown` come only from `files_edit`.
+Only `files_edit` reports `literal-color-role`, `literal-text-style`, `respelled-markdown`, and `text-in-default-box`.
 
 The codes an issue can have:
 
@@ -332,4 +333,5 @@ The codes an issue can have:
 | A key or a value that its object can't have there | `built-from-without-source`, `camera-outside-master`, `color-needs-svg`, `delivery-with-text-path`, `effect-size-limit`, `extra-table-lengths`, `extrusion-with-text-path`, `generation-with-source`, `ignored-animation`, `ignored-animation-value`, `ignored-key`, `ignored-override`, `ignored-override-value`, `ignored-text-block`, `link-letters-out-of-place`, `mask-without-group`, `reserved-camera-id`, `reserved-world-id`, `unescaped-backslash`, `world-outside-master` |
 | A value an edit writes out where the theme has a name for it | `literal-color-role`, `literal-text-style` |
 | Markdown that an edit writes and MarkdownPoint spells another way | `respelled-markdown` |
+| Words that an edit leaves in the master's default text box | `text-in-default-box` |
 | What the rendered slide shows | `image-enlarged`, `low-text-contrast`, `right-to-left-on-path`, `text-direction-mismatch`, `text-hidden`, `text-overflow`, `text-overflow-unchecked` |

@@ -879,7 +879,7 @@
                                   "$ref": "#/definitions/color"
                                 }
                               ],
-                              "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
+                              "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
                             },
                             {
                               "type": "object",
@@ -888,10 +888,10 @@
                                   "$ref": "#/definitions/gradient"
                                 }
                               ],
-                              "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored. A gradient is linear or radial."
+                              "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored. A gradient is linear or radial."
                             }
                           ],
-                          "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
+                          "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
                         },
                         {
                           "type": "string",
@@ -900,7 +900,7 @@
                               "$ref": "#/definitions/color"
                             }
                           ],
-                          "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
+                          "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
                         },
                         {
                           "type": "string",
@@ -909,10 +909,10 @@
                               "$ref": "#/definitions/opaque-color"
                             }
                           ],
-                          "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
+                          "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
                         }
                       ],
-                      "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
+                      "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
                     },
                     "align": {
                       "anyOf": [
@@ -3282,7 +3282,7 @@
                                   "$ref": "#/definitions/color"
                                 }
                               ],
-                              "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
+                              "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
                             },
                             {
                               "type": "object",
@@ -3291,10 +3291,10 @@
                                   "$ref": "#/definitions/gradient"
                                 }
                               ],
-                              "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored. A gradient is linear or radial."
+                              "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored. A gradient is linear or radial."
                             }
                           ],
-                          "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
+                          "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
                         },
                         "align": {
                           "$ref": "#/definitions/object.align"
@@ -3657,7 +3657,7 @@
                               "$ref": "#/definitions/color"
                             }
                           ],
-                          "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
+                          "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
                         },
                         "vertical-align": {
                           "$ref": "#/definitions/object.vertical-align"
@@ -3797,7 +3797,7 @@
                               "$ref": "#/definitions/color"
                             }
                           ],
-                          "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
+                          "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
                         },
                         "drop-shadow": {
                           "$ref": "#/definitions/object.drop-shadow"
@@ -4157,7 +4157,7 @@
                                   "$ref": "#/definitions/color"
                                 }
                               ],
-                              "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
+                              "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
                             },
                             {
                               "type": "object",
@@ -4166,10 +4166,10 @@
                                   "$ref": "#/definitions/gradient"
                                 }
                               ],
-                              "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored. A gradient is linear or radial."
+                              "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored. A gradient is linear or radial."
                             }
                           ],
-                          "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
+                          "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
                         },
                         "align": {
                           "$ref": "#/definitions/object.align"
@@ -4484,7 +4484,7 @@
                               "$ref": "#/definitions/color"
                             }
                           ],
-                          "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
+                          "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
                         },
                         "drop-shadow": {
                           "$ref": "#/definitions/object.drop-shadow"
@@ -4712,7 +4712,7 @@
                                   "$ref": "#/definitions/color"
                                 }
                               ],
-                              "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
+                              "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
                             },
                             {
                               "type": "object",
@@ -4721,10 +4721,10 @@
                                   "$ref": "#/definitions/gradient"
                                 }
                               ],
-                              "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored. A gradient is linear or radial."
+                              "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored. A gradient is linear or radial."
                             }
                           ],
-                          "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
+                          "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color, or a record. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
                         },
                         "align": {
                           "enum": [
@@ -9960,7 +9960,7 @@
           "$ref": "#/definitions/opaque-color"
         }
       ],
-      "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color without alpha, such as \"#000000\". Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
+      "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color without alpha, such as \"#000000\". When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
     },
     "object.constrain-proportions": {
       "type": "boolean",
