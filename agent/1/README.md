@@ -12,14 +12,16 @@ presentation open, and the methods it answers for a presentation.
 `mdpoint --help` lists the tools and the CLI's own commands, such as `validate`
 and `format`. A tool's own `--help` gives its description and its request's
 fields. The description says what the tool does. The fields are the ones its
-input schema gives. MCP lists each tool with both.
+input schema gives. MCP lists each tool with both. `command`'s help also lists
+each command with its own fields.
 
 The contract is `markdownpoint/agent/1`, and the app serves one contract at a
 time. From MarkdownPoint 1.0 on, the contract only grows. A new method, field,
 or value is added to `/1`, and a rename, a removal, or a change of meaning
 comes in `/2`. Most methods are grouped by what they act on into plural collections, such as
 `presentations`, `files`, and `slides`. `capabilities`, `reference`, and `command`
-stand alone. `reference` reads the format reference or one of the app's guides.
+stand alone. `reference` reads the format reference, one of the app's guides,
+or the reference of the commands `command` runs.
 The contract names its own facts in camelCase (`slides.measureContrast`,
 `objectIds`, `slideId`). A field that contains a file key's value is
 spelled as the file spells the key (`auto-size`, `parent-node`, `transparent-background`). MCP's
@@ -37,7 +39,7 @@ A request names its presentation in `presentation`: its folder or a file at
 its root. Without it, a CLI request goes to the current folder when that folder is a
 presentation. Otherwise, and from MCP, it goes to the focused presentation, then
 to the only open one. When several presentations are open and none is focused,
-it fails with `unknown-target`. Name one with a folder from `windows_list`. Configure an MCP client to run `mdpoint mcp` over stdio.
+it fails with `unknown-target`. Name one with a folder from `windows_list`. When a request without `presentation` fails in the focused presentation while others are open, the error's message names that presentation's folder. Configure an MCP client to run `mdpoint mcp` over stdio.
 The CLI and MCP use the same live app API and validation. MCP
 lists each tool with a title and hints. The hints say whether the tool only
 reads, whether it may remove or replace what is there, whether calling it again
@@ -70,26 +72,44 @@ MarkdownPoint writes it as `> 600`. To show the `>` itself, write `\>600`. In a
 chart's numbers, a period always marks decimals. MarkdownPoint removes the
 commas or spaces that group the digits by threes. It writes `1,920` as `1920`
 and doesn't warn about that change alone. It warns when it writes `0,125` as
-`0125`. While
-MarkdownPoint can't read or save the presentation's files on disk, a call that
-edits the presentation's parts lands and waits in the window unsaved. When
-MarkdownPoint replaces those edits on a slide with a change made on disk, the
-author can bring them back with Undo. A call that makes or deletes a layout's
-file lands and waits unsaved too. Any other call that edits the theme fails with
-`unavailable` and changes nothing. Either way, `unreadFiles` says why. A tool also
+`0125`. When
+MarkdownPoint can't read the presentation's files on disk, or its last save
+failed, a call that edits the presentation's parts lands and waits in the
+window unsaved. When MarkdownPoint replaces those edits on a slide with a change
+made on disk, the author can bring them back with Undo. While MarkdownPoint
+can't read the files, a call that makes or deletes a layout's file lands and
+waits unsaved too. Any other call that edits the theme then fails with
+`unavailable` and changes nothing. The error's `unreadFiles` says why. A tool also
 reads its request from a file, as in `mdpoint files_edit edits.json`, or from
 stdin with `-`.
 
 An edit or a command changes the presentation in its window. MarkdownPoint
 saves it as it saves the author's own edits. `files_read` reads the window's
 presentation. `validate` and `format` read the files on disk. They see an edit
-once it is saved.
+once it is saved. Every successful call to a method listed in `capabilities`'
+`methods.presentation` has `unreadFiles` in its result when MarkdownPoint
+can't read the presentation's files on disk or its last save failed. The
+`message` in `unreadFiles` says why. An error has `unreadFiles` only when a `files_edit` call that edits
+the theme fails with `unavailable`. A
+failed save's message names the presentation's folder. It ends with the system's
+error or a sentence for the author. After an error inside MarkdownPoint, it ends
+with “Something went wrong.” and where to find the details. The changes wait
+unsaved in the window until a save succeeds. Tell the author what the `message`
+says before they close the window.
 
 `command` runs one of the app's own commands by its `id`. Each is one Undo
 step. Among them are “Change layout”, “Reset to layout”, “Import 3D model…”,
 the Arrange menu's commands, and one that brings a font from this computer into
-the theme. The author takes back a request with Edit > Undo. To take back your
-own change, edit the files again.
+the theme. The description of the `command` tool's `id` lists each command's
+fields. For what a command does and what each field accepts, read `reference`
+with the `doc` `commands` and the command's id as `heading`. In a command's
+answer, `issues` lists the errors and warnings MarkdownPoint finds after the
+command and didn't find before it. The answer has `issues` only when the command
+brought one in. `issues` never has a `text-overflow`, `text-hidden`, or
+`missing-web-video` warning. MarkdownPoint doesn't measure words or check web
+videos for a command. `files_read` gives those warnings. The author takes
+back a request with Edit > Undo. To take back your own change, edit the files
+again.
 
 ## Errors
 
@@ -102,7 +122,7 @@ text. That record also includes what a caller needs to read beside its code: the
 `issues` of a `validation-failed` from `files_edit` or `files_read`, the `edit` of a `refused` request
 whose `old` isn't empty and its part doesn't hold once, the ids of a conflict's
 `slideIds`, or the `unreadFiles` of an `unavailable` from a `files_edit` call
-that edits the theme while MarkdownPoint can't read or save the presentation's
+that edits the theme while MarkdownPoint can't read the presentation's
 files.
 That `edit` is `{ index, found }`. `index` counts its
 place in `edits` from 0. `found` is how many times its part holds its `old`. A check's
@@ -129,7 +149,7 @@ error stops it.
 | `validation-failed` | Errors stopped the request. From `files_edit`, `issues` lists what the edits would bring in, their errors among them. A `files_edit` call that edits the presentation's parts stops only on the errors its description names. It lands with any other error its edits bring in, such as a slide's own object under an id the slide inherits. Its answer's `issues` give that error. From `files_read`, the files have never read, and `issues` gives the reader's errors. Another request stops on the presentation's errors that keep it from its work. `files_read` lists them. | Fix those errors. Files that have never read take no `files_edit`. Fix them on disk, then read them again. |
 | `unknown-target` | The presentation doesn't exist or no window shows it, or there's no such slide, step, object, theme, layout, or action of Meshy's library. | Read the state again to get the ids. `windows_list` names the presentations that are open. |
 | `conflict` | The author or a collaborator changed what the edits change while they were taken in, the theme's files changed meanwhile, or the slide or theme a command acts on changed while it ran. From `files_edit`, `slideIds` gives the slides where it happened. A conflict only in the deck's part, or in a call that edits the theme, names none. | Read the deck's part again, then the parts of those slides it still lists, or read the theme again. Then retry. |
-| `unavailable` | MarkdownPoint can't be reached or the connection closed. A service it calls isn't answering, such as Meshy, an image provider, or the collaboration service. Or the presentation's files can't be read or saved right now. Or the command runs in a sandbox where MarkdownPoint can't start. The message names which. From a `files_edit` call that edits the theme while MarkdownPoint can't read or save the presentation's files, `unreadFiles` says why. | In a sandbox where MarkdownPoint can't start, run the command outside it. When MarkdownPoint isn't running, start it. Otherwise, try again later. If the connection closed before MarkdownPoint answered, see “A request with no answer” below. |
+| `unavailable` | MarkdownPoint can't be reached or the connection closed. A service it calls isn't answering, such as Meshy, an image provider, or the collaboration service. Or the presentation's files can't be read or saved right now. Or the command runs in a sandbox where MarkdownPoint can't start. The message names which. From a `files_edit` call that edits the theme while MarkdownPoint can't read the presentation's files, `unreadFiles` says why. | In a sandbox where MarkdownPoint can't start, run the command outside it. When MarkdownPoint isn't running, start it. Otherwise, try again later. If the connection closed before MarkdownPoint answered, see “A request with no answer” below. |
 | `timeout` | MarkdownPoint didn't take the connection within 30 seconds, or didn't answer within `MARKDOWNPOINT_CALL_TIMEOUT`. A call that starts MarkdownPoint gives it 60 seconds to take the connection. | If MarkdownPoint didn't take the connection, nothing was sent. Check that it's running, then try again. If it didn't answer, see “A request with no answer” below. |
 | `too-large` | The request is too large for one call: its size or a range's samples. | Send less at once or lower `sampleRate`. |
 | `busy` | Something that can't run at the same time is in progress. It might be another movie export, the presentation opening or closing, another device's turn to edit it, or your earlier requests to Meshy. | Try again when it's done. |
@@ -318,19 +338,33 @@ a layout's, are listed after the read's issues. None of them is left out.
 
 Only `files_edit` reports `literal-color-role`, `literal-text-style`, `respelled-markdown`, and `text-in-default-box`.
 
+Only `files_read` and `files_edit` report `missing-web-video`. The warning
+comes only when YouTube or Vimeo answers that it has no video at a web video's
+`url`. When the computer is offline or MarkdownPoint can't reach the provider,
+the video gets no warning until the presentation opens again.
+`files_read` checks the web videos on the slides it names, or on every slide
+when it reads the deck. `files_edit` checks those on the slides its edits
+touch, or on every slide when it edits the theme. A web video that has or
+inherits a `poster` isn't checked. MarkdownPoint checks any other web video
+only when it fetches the video's image from the provider. As long as that image
+stays saved on the computer, MarkdownPoint doesn't check the video again, even
+after the presentation reopens. A video the provider removes in that time gets
+no warning. A `files_read` or `files_edit` with no `missing-web-video` warning
+doesn't mean that every web video still exists.
+
 The codes an issue can have:
 
 | What | Codes |
 |---|---|
 | A file, a record, or a value that isn't valid | `invalid-3d-parent`, `invalid-chart-colors`, `invalid-comments`, `invalid-constraint-target`, `invalid-file-path`, `invalid-font`, `invalid-format-version`, `invalid-frame`, `invalid-frontmatter`, `invalid-group-parent`, `invalid-icon`, `invalid-image-style`, `invalid-initial`, `invalid-json`, `invalid-json-root`, `invalid-layout`, `invalid-line-end`, `invalid-link`, `invalid-locale`, `invalid-marker`, `invalid-marker-id`, `invalid-media`, `invalid-object-id`, `invalid-object-type`, `invalid-objects`, `invalid-override-value`, `invalid-paragraph-id`, `invalid-parent-inverse`, `invalid-parent-node`, `invalid-placeholder`, `invalid-prompt`, `invalid-restyle`, `invalid-scheme`, `invalid-section-heading`, `invalid-slide-id`, `invalid-slides`, `invalid-steps`, `invalid-table`, `invalid-table-lengths`, `invalid-theme-file`, `invalid-theme-key`, `invalid-type`, `invalid-uuid`, `invalid-value`, `invalid-web-video` |
-| Something needed that is missing | `missing-alt`, `missing-font`, `missing-frontmatter`, `missing-key`, `missing-marker-line-break`, `missing-media`, `missing-slide`, `missing-slide-marker`, `missing-text`, `missing-text-block`, `missing-theme-master` |
+| Something needed that is missing | `missing-alt`, `missing-font`, `missing-frontmatter`, `missing-key`, `missing-marker-line-break`, `missing-media`, `missing-slide`, `missing-slide-marker`, `missing-text`, `missing-text-block`, `missing-theme-master`, `missing-web-video` |
 | Something given twice | `duplicate-notes-block`, `duplicate-object-id`, `duplicate-paragraph-id`, `duplicate-section-marker`, `duplicate-slide-marker`, `duplicate-text-block` |
 | A name that nothing defines | `unknown-action`, `unknown-brand-color`, `unknown-category`, `unknown-color-role`, `unknown-constraint-node`, `unknown-field`, `unknown-key`, `unknown-layout`, `unknown-link-slide`, `unknown-object`, `unknown-paragraph`, `unknown-parent-node`, `unknown-scheme`, `unknown-text-style` |
-| Something that can't be read, resolved, matched, or played | `area-point-limit`, `block-length-limit`, `camera-spring-unsettled`, `chart-cell-no-value`, `issue-count-limit`, `loop-start-past-end`, `loops-misaligned`, `render-failed`, `repeat-count-limit`, `repeat-shares-click`, `stride-with-loop`, `table-cell-limit`, `unclosed-code-block`, `unclosed-frontmatter`, `unreadable-files`, `unreadable-themes`, `unresolved-field`, `unresolved-line-end`, `unsupported-date-locale`, `unsupported-markdown` |
+| Something that can't be read, resolved, matched, or played | `area-point-limit`, `block-length-limit`, `camera-spring-unsettled`, `chart-cell-no-value`, `issue-count-limit`, `loop-start-past-end`, `loops-misaligned`, `marker-near-miss`, `render-failed`, `repeat-count-limit`, `repeat-shares-click`, `stride-with-loop`, `table-cell-limit`, `unclosed-code-block`, `unclosed-frontmatter`, `unreadable-files`, `unreadable-themes`, `unresolved-field`, `unresolved-line-end`, `unsupported-date-locale`, `unsupported-markdown` |
 | Two parts that disagree, or something in a place where it isn't allowed | `clashing-curves`, `clashing-keyframes`, `clashing-motion-paths`, `exit-joins-entrance`, `file-spelling-mismatch`, `id-mismatch`, `inherited-id-collision`, `marker-outside-slide`, `media-type-mismatch`, `merge-conflict`, `picture-out-of-date`, `slide-outside-section`, `text-outside-block` |
 | Content written by a theme, a newer version, or another program, or left by an interrupted layout move | `generation-in-theme`, `interrupted-layout-move`, `newer-major-version`, `newer-minor-content`, `rounded-number`, `text-model-in-theme` |
 | Objects that a slide can't contain together | `3d-parent-cycle`, `aim-cycle`, `group-depth-limit`, `group-order`, `group-parent-cycle`, `object-count-limit` |
-| A key or a value that its object can't have there | `built-from-without-source`, `camera-outside-master`, `color-needs-svg`, `delivery-with-text-path`, `effect-size-limit`, `extra-table-lengths`, `extrusion-with-text-path`, `generation-with-source`, `ignored-animation`, `ignored-animation-value`, `ignored-key`, `ignored-override`, `ignored-override-value`, `ignored-text-block`, `link-letters-out-of-place`, `mask-without-group`, `reserved-camera-id`, `reserved-world-id`, `unescaped-backslash`, `world-outside-master` |
+| A key or a value that its object can't have there | `built-from-without-source`, `camera-outside-master`, `color-needs-svg`, `delivery-with-text-path`, `effect-size-limit`, `extra-table-lengths`, `extrusion-with-text-path`, `formula-delimiters`, `generation-with-source`, `ignored-animation`, `ignored-animation-value`, `ignored-key`, `ignored-override`, `ignored-override-value`, `ignored-text-block`, `link-letters-out-of-place`, `mask-without-group`, `reserved-camera-id`, `reserved-world-id`, `unescaped-backslash`, `world-outside-master` |
 | A value an edit writes out where the theme has a name for it | `literal-color-role`, `literal-text-style` |
 | Markdown that an edit writes and MarkdownPoint spells another way | `respelled-markdown` |
 | Words that an edit leaves in the master's default text box | `text-in-default-box` |

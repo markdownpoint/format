@@ -52,7 +52,7 @@
           "$ref": "#/definitions/transition"
         }
       ],
-      "description": "The transition from every slide to the next, unless the slide sets its own. Without it, slides cross-dissolve over 0.5 seconds. `cross-dissolve` fades the next slide in over the slide it leaves. `carry-over` moves each object with the same id on both slides. `push` moves both slides along its `direction`, `move-in` brings the next slide in over the one it leaves, and `reveal` moves the one it leaves off the next. `scroll` makes both slides one strip the view travels across. The slide that `scroll` leaves stays as it was, and the next slide's first click plays with the move. `wipe` uncovers the next slide behind a traveling edge. `zoom` grows the next slide in from the center. `fade-through-color` fades the slide it leaves out to its `color` and the next one in from it."
+      "description": "The transition from every slide to the next, unless the slide sets its own. Without it, slides cross-dissolve over 0.5 seconds. `cross-dissolve` fades the next slide in over the slide it leaves. `carry-over` moves each object with the same id on both slides. `push` moves both slides along its `direction`, `move-in` brings the next slide in over the one it leaves, and `reveal` moves the one it leaves off the next. `scroll` makes both slides one strip the view travels across. The next slide's first click plays with the move. In `scroll` and `carry-over`, a 3D model that isn't on the next slide keeps playing its Action until it's out of sight. The rest of the slide that `scroll` leaves stays as it was. `wipe` uncovers the next slide behind a traveling edge. `zoom` grows the next slide in from the center. `fade-through-color` fades the slide it leaves out to its `color` and the next one in from it."
     },
     "soundtrack": {
       "description": "Music that plays under the whole presentation. A soundtrack starts from the beginning of its first file. It plays its files in order under the slides' own media.",
@@ -164,7 +164,7 @@
     "locale": {
       "type": "string",
       "pattern": "^(?![\\s\\S]*-[Pp][Oo][Ss][Ii][Xx](?![^-]))(?:[A-Za-z]{2,3}|[A-Za-z]{5,8})(?:-[A-Za-z]{4})?(?:-(?:[A-Za-z]{2}|[0-9]{3}))?(?:-(?:[A-Za-z0-9]{5,8}|[0-9][A-Za-z0-9]{3}))*(?![\\s\\S])",
-      "description": "The presentation's language. It is a language tag, such as \"sv\" or \"sv-SE\". The language sets how the date field is written and how text is split into words for animation. Charts show their numbers with the language's decimal mark and digit grouping. The language also sets the forms of Chinese, Japanese, and Korean characters. The default is `en-US`."
+      "description": "The presentation's language. It is a language tag, such as \"sv\" or \"sv-SE\". The language sets how the date field is written and how text is split into words for animation. Charts show their numbers with the language's decimal mark and digit grouping. The language also sets the forms of Chinese, Japanese, and Korean characters. When the language is Japanese, lines break by CSS's `line-break: strict`. When it's Korean, they break by CSS's `word-break: keep-all` and `overflow-wrap: break-word`. Unless the language is Korean, a Korean word can break between any two of its syllables. The default is `en-US`."
     },
     "slides": {
       "type": "object",
@@ -401,7 +401,7 @@
                 "$ref": "#/definitions/transition"
               }
             ],
-            "description": "The transition from this slide to the next. `cross-dissolve` fades the next slide in over the slide it leaves. `carry-over` moves each object with the same id on both slides. `push` moves both slides along its `direction`, `move-in` brings the next slide in over the one it leaves, and `reveal` moves the one it leaves off the next. `scroll` makes both slides one strip the view travels across. The slide that `scroll` leaves stays as it was, and the next slide's first click plays with the move. `wipe` uncovers the next slide behind a traveling edge. `zoom` grows the next slide in from the center. `fade-through-color` fades the slide it leaves out to its `color` and the next one in from it."
+            "description": "The transition from this slide to the next. `cross-dissolve` fades the next slide in over the slide it leaves. `carry-over` moves each object with the same id on both slides. `push` moves both slides along its `direction`, `move-in` brings the next slide in over the one it leaves, and `reveal` moves the one it leaves off the next. `scroll` makes both slides one strip the view travels across. The next slide's first click plays with the move. In `scroll` and `carry-over`, a 3D model that isn't on the next slide keeps playing its Action until it's out of sight. The rest of the slide that `scroll` leaves stays as it was. `wipe` uncovers the next slide behind a traveling edge. `zoom` grows the next slide in from the center. `fade-through-color` fades the slide it leaves out to its `color` and the next one in from it."
           },
           "overrides": {
             "type": "object",
@@ -935,7 +935,7 @@
                           ]
                         }
                       ],
-                      "description": "The text's horizontal alignment. Where neither the text nor its style sets one, lines align right when `text-direction` is `rtl`, and left otherwise. An explicit `left` stays left in right-to-left text. In a table, a column with no colons in the divider row uses the text style's alignment."
+                      "description": "The text's horizontal alignment. Where neither the text nor its style sets one, a shape's lines are centered, and a text box's lines align right when `text-direction` is `rtl` and left otherwise. An explicit `left` stays left in right-to-left text. In a table, a column with no colons in the divider row uses the text style's alignment. Where the style sets none, the column aligns right when the table's `text-direction` is `rtl`, and left otherwise."
                     },
                     "text-direction": {
                       "anyOf": [
@@ -949,7 +949,7 @@
                           ]
                         }
                       ],
-                      "description": "Which way every paragraph of the text runs. With `ltr`, it runs left to right. With `rtl`, it runs right to left. Arabic and Hebrew use `rtl`. Lists, quotes, and columns start on the same side as the text."
+                      "description": "Which way every paragraph of the text runs. With `ltr`, it runs left to right. With `rtl`, it runs right to left. Arabic and Hebrew use `rtl`. Lists, quotes, and columns start on the same side as the text. A table with `rtl` has its first column on the right."
                     },
                     "vertical-align": {
                       "anyOf": [
@@ -3170,7 +3170,7 @@
                         "chart",
                         "table"
                       ],
-                      "description": "What kind of object it is. Only a master has the camera and the World. A layout or a slide changes them through its overrides. In a slide's override, `type` can be `chart` or `table`. An image, video, chart, or table placeholder is then filled with a chart or a table. The Markdown table is under the placeholder's marker. On any other inherited object, the `type` is ignored with a warning. `chart` on a chart placeholder or `table` on a table placeholder changes nothing. The `type` is an error when the override's `file` is an image or video file. In a 1.0 file, any `type` but `chart` or `table` in a slide's override is an error, and any `type` in a layout's override is too. A later minor version can allow `type` in other overrides and with other values."
+                      "description": "What kind of object it is. Only a master has the camera and the World. A layout or a slide changes them through its overrides. In a slide's override, `type` can be `chart` or `table`. An image, video, chart, or table placeholder is then filled with a chart or a table. The Markdown table is under the placeholder's marker. On any other inherited object, the `type` is ignored with a warning, unless the override also has a `placeholder-layout`. Then the `type` says whether a chart or a table filled the placeholder on the layout the slide left. `chart` on a chart placeholder or `table` on a table placeholder changes nothing. The `type` is an error when the override's `file` is an image or video file. In a 1.0 file, any `type` but `chart` or `table` in a slide's override is an error, and any `type` in a layout's override is too. A later minor version can allow `type` in other overrides and with other values."
                     }
                   },
                   "additionalProperties": false
@@ -3658,6 +3658,9 @@
                             }
                           ],
                           "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
+                        },
+                        "text-direction": {
+                          "$ref": "#/definitions/object.text-direction"
                         },
                         "vertical-align": {
                           "$ref": "#/definitions/object.vertical-align"
@@ -4732,7 +4735,7 @@
                             "center",
                             "right"
                           ],
-                          "description": "The text's horizontal alignment. Where neither the text nor its style sets one, lines align right when `text-direction` is `rtl`, and left otherwise. An explicit `left` stays left in right-to-left text. In a table, a column with no colons in the divider row uses the text style's alignment."
+                          "description": "The text's horizontal alignment. Where neither the text nor its style sets one, a shape's lines are centered, and a text box's lines align right when `text-direction` is `rtl` and left otherwise. An explicit `left` stays left in right-to-left text. In a table, a column with no colons in the divider row uses the text style's alignment. Where the style sets none, the column aligns right when the table's `text-direction` is `rtl`, and left otherwise."
                         },
                         "tracking": {
                           "$ref": "#/definitions/object.tracking"
@@ -9884,7 +9887,7 @@
         "right",
         "justify"
       ],
-      "description": "The text's horizontal alignment. Where neither the text nor its style sets one, lines align right when `text-direction` is `rtl`, and left otherwise. An explicit `left` stays left in right-to-left text. In a table, a column with no colons in the divider row uses the text style's alignment."
+      "description": "The text's horizontal alignment. Where neither the text nor its style sets one, a shape's lines are centered, and a text box's lines align right when `text-direction` is `rtl` and left otherwise. An explicit `left` stays left in right-to-left text. In a table, a column with no colons in the divider row uses the text style's alignment. Where the style sets none, the column aligns right when the table's `text-direction` is `rtl`, and left otherwise."
     },
     "object.alt": {
       "type": "string",
@@ -10292,7 +10295,7 @@
           "$ref": "#/definitions/layout-key"
         }
       ],
-      "description": "The layout whose placeholder had a slide's words, image, video, chart, or table. When the slide's layout or theme changes and a filled text placeholder goes away, its words stay under its id. The slide's override for that id names the layout they left. The words show as that layout's text placeholder, and the override's other changes apply to them. When the override names no layout, or that layout has no text placeholder with that id, the words show in the master's default text box. When the slide's layout or master has an object with that id that isn't a text placeholder, the words show, and that object shows unless it is removed from the slide. That object shows exactly as the theme defines it. It can't be changed on the slide. It is changed in the layout or master. The override's other changes still apply to the words. In the slide's animation and its line ends, that id names the words. The words paint where the slide's `objects` lists that id. When the slide's layout or theme changes, what filled an image, video, chart, or table placeholder goes into the new layout's placeholder with the same id if that placeholder is any of the four. Otherwise, what filled the old placeholder stays in place as one of the slide's own objects. The Markdown table of a chart or a table stays under its marker. The object has the placeholder's id, and its own `placeholder-layout` names the layout it left. The slide has no override for that id. When the layout or theme changes again and the slide's layout has a placeholder with that id, the words, image, video, chart, or table go back into it. Words go only into a text placeholder. An image, a video, a chart, or a table goes into any placeholder but a text one."
+      "description": "The layout whose placeholder had a slide's words, image, video, chart, or table. When the slide's layout or theme changes and a filled text placeholder goes away, its words stay under its id. The slide's override for that id names the layout they left. The words show as that layout's text placeholder, and the override's other changes apply to them. When the override names no layout, or that layout has no text placeholder with that id, the words show in the master's default text box. When the slide's layout or master has an object with that id that isn't a text placeholder, the words show, and that object shows unless it is removed from the slide. That object shows exactly as the theme defines it. It can't be changed on the slide. It is changed in the layout or master. The override's other changes still apply to the words. In the slide's animation and its line ends, that id names the words. The words paint where the slide's `objects` lists that id. When the slide's layout changes and a filled image, video, chart, or table placeholder goes away, what filled it stays under the placeholder's id. The slide's override for that id names the layout it left. The override also has the image's or video's `file`, or the chart's or table's `type`. The Markdown table of a chart or a table stays under its marker. What filled the placeholder shows as it would on the layout it left. The override's other changes apply to it. When the slide's layout has an image, video, chart, or table placeholder with that id, it fills that placeholder. When the slide's layout or master has an object with that id that isn't an image, video, chart, or table placeholder, both show. That object can't be changed on the slide. On a layout without such a placeholder, what filled the placeholder shows only when the theme has the layout the override names and that layout has an image, video, chart, or table placeholder with that id. Otherwise, it shows nowhere, and the Markdown table of a chart or a table stays under its marker. A slide's own image, video, chart, or table can also have a placeholder's id and a `placeholder-layout` that names the layout whose placeholder it filled. It shows as the slide's own object. When the slide's layout changes to one that has an image, video, chart, or table placeholder with that id, it goes into that placeholder. Whatever the slide keeps goes into a placeholder with its id on the slide's layout. Words go only into a text placeholder. An image, a video, a chart, or a table goes into any placeholder but a text one."
     },
     "object.point-of-interest": {
       "type": "object",
@@ -10400,7 +10403,7 @@
         "ltr",
         "rtl"
       ],
-      "description": "Which way every paragraph of the text runs. With `ltr`, it runs left to right. With `rtl`, it runs right to left. Arabic and Hebrew use `rtl`. Lists, quotes, and columns start on the same side as the text."
+      "description": "Which way every paragraph of the text runs. With `ltr`, it runs left to right. With `rtl`, it runs right to left. Arabic and Hebrew use `rtl`. Lists, quotes, and columns start on the same side as the text. A table with `rtl` has its first column on the right."
     },
     "object.text-stroke": {
       "type": "string",

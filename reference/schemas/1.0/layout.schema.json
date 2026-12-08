@@ -761,7 +761,7 @@
                     ]
                   }
                 ],
-                "description": "The text's horizontal alignment. Where neither the text nor its style sets one, lines align right when `text-direction` is `rtl`, and left otherwise. An explicit `left` stays left in right-to-left text. In a table, a column with no colons in the divider row uses the text style's alignment."
+                "description": "The text's horizontal alignment. Where neither the text nor its style sets one, a shape's lines are centered, and a text box's lines align right when `text-direction` is `rtl` and left otherwise. An explicit `left` stays left in right-to-left text. In a table, a column with no colons in the divider row uses the text style's alignment. Where the style sets none, the column aligns right when the table's `text-direction` is `rtl`, and left otherwise."
               },
               "text-direction": {
                 "anyOf": [
@@ -775,7 +775,7 @@
                     ]
                   }
                 ],
-                "description": "Which way every paragraph of the text runs. With `ltr`, it runs left to right. With `rtl`, it runs right to left. Arabic and Hebrew use `rtl`. Lists, quotes, and columns start on the same side as the text."
+                "description": "Which way every paragraph of the text runs. With `ltr`, it runs left to right. With `rtl`, it runs right to left. Arabic and Hebrew use `rtl`. Lists, quotes, and columns start on the same side as the text. A table with `rtl` has its first column on the right."
               },
               "vertical-align": {
                 "anyOf": [
@@ -3336,6 +3336,9 @@
                     ],
                     "description": "The color of the text, icon, light, or World, or the single color of an SVG image. It is a color role or a hex color. When an image made from LaTeX doesn't have or inherit `color`, it is drawn in the slide's `text` color. Text, shapes, and charts can use a gradient. A light's or the World's color has no alpha. On a light or the World, a role's alpha is ignored."
                   },
+                  "text-direction": {
+                    "$ref": "#/definitions/object.text-direction"
+                  },
                   "vertical-align": {
                     "$ref": "#/definitions/object.vertical-align"
                   },
@@ -4432,7 +4435,7 @@
                       "center",
                       "right"
                     ],
-                    "description": "The text's horizontal alignment. Where neither the text nor its style sets one, lines align right when `text-direction` is `rtl`, and left otherwise. An explicit `left` stays left in right-to-left text. In a table, a column with no colons in the divider row uses the text style's alignment."
+                    "description": "The text's horizontal alignment. Where neither the text nor its style sets one, a shape's lines are centered, and a text box's lines align right when `text-direction` is `rtl` and left otherwise. An explicit `left` stays left in right-to-left text. In a table, a column with no colons in the divider row uses the text style's alignment. Where the style sets none, the column aligns right when the table's `text-direction` is `rtl`, and left otherwise."
                   },
                   "tracking": {
                     "$ref": "#/definitions/object.tracking"
@@ -8894,7 +8897,7 @@
         "right",
         "justify"
       ],
-      "description": "The text's horizontal alignment. Where neither the text nor its style sets one, lines align right when `text-direction` is `rtl`, and left otherwise. An explicit `left` stays left in right-to-left text. In a table, a column with no colons in the divider row uses the text style's alignment."
+      "description": "The text's horizontal alignment. Where neither the text nor its style sets one, a shape's lines are centered, and a text box's lines align right when `text-direction` is `rtl` and left otherwise. An explicit `left` stays left in right-to-left text. In a table, a column with no colons in the divider row uses the text style's alignment. Where the style sets none, the column aligns right when the table's `text-direction` is `rtl`, and left otherwise."
     },
     "object.alt": {
       "type": "string",
@@ -9405,7 +9408,7 @@
         "ltr",
         "rtl"
       ],
-      "description": "Which way every paragraph of the text runs. With `ltr`, it runs left to right. With `rtl`, it runs right to left. Arabic and Hebrew use `rtl`. Lists, quotes, and columns start on the same side as the text."
+      "description": "Which way every paragraph of the text runs. With `ltr`, it runs left to right. With `rtl`, it runs right to left. Arabic and Hebrew use `rtl`. Lists, quotes, and columns start on the same side as the text. A table with `rtl` has its first column on the right."
     },
     "object.text-stroke": {
       "type": "string",

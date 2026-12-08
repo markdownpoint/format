@@ -84,6 +84,10 @@ Put `footer` in double quotes if it contains a space followed by `#`. Otherwise 
 
 You can add your own keys for information used by your tools or workflow. MarkdownPoint ignores them and saves them as written.
 
+## Before the first marker
+
+The lines between the frontmatter and the first section or slide marker are yours. Write drafts and reminders there, or leave the file-name heading that Obsidian Linter adds. MarkdownPoint doesn't show them, and it saves them as you wrote them. In those lines, a slide or section marker with one letter dropped or added, or with two letters next to each other swapped, is an error, as in `<!-- slid: intro -->`. A marker with a space before its colon or more than one word after it is an error too. That way, a slide you meant to start can't vanish into your drafts.
+
 ## Sections
 
 `<!-- section: id -->` starts a section. An id starts with a lowercase letter from a to z. The rest is a to z, 0 to 9, and single hyphens. It ends with a letter or digit, such as `intro` or `q3-numbers`. Under it, a level-1 heading gives the section's name: `# Name`. Blank lines can stand between them. The name is the heading's words without their marks or links. Anything else in the heading, such as a field, an image, or a comment, is an error. A paragraph id is a comment too. A section's block contains nothing else. Sections are optional, but once there is one, every slide must be in a section.
@@ -330,7 +334,7 @@ Each id belongs to one paragraph of its text. A copied line or a merge can leave
 
 MarkdownPoint can't read the file if it contains any of these, among other problems:
 
-- text, a comment, or a `---` outside a text or notes block
+- text, a comment, or a `---` after the first marker and outside a text or notes block
 - a comment after a table, or after a chart's table
 - a marker written incorrectly, such as `<!-- Slide: intro -->`, or the same marker twice
 - a section without its `# Name` line
