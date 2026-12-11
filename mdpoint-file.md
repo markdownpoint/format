@@ -128,7 +128,7 @@ Text for a text object or shape goes in the .md file under `<!-- text: id -->`. 
 
 The dot's fill is `text`, a role in the slide's color scheme. The dot changes color with the scheme. A hex color such as `"#FA7B26"` stays the same in every scheme.
 
-Omitted keys use their defaults. The card sets no fill. A shape's default fill is `accent`. The [object reference](reference/1.0.md#objects) lists the required keys, allowed values, and defaults for each object type.
+Omitted keys use their defaults. The card sets no fill. A shape's default fill is `accent`. The [object reference](reference/1.1.md#objects) lists the required keys, allowed values, and defaults for each object type.
 
 A text box can grow to fit its words, give every digit the same width, and outline its letters:
 
@@ -421,7 +421,7 @@ Models, lights, shadow catchers, the floor, and the camera are placed in a 3D sp
 }
 ```
 
-The camera is defined on the master, and a slide changes it in `overrides`. Its `position` constraint follows an object, and its `motion-blur` blurs the 3D layer in movies:
+The camera is defined on the master, and a slide changes it in `overrides`. Its `position` constraint follows an object, and in movies its `motion-blur` blurs everything that moves:
 
 ```json
 {

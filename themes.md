@@ -14,6 +14,8 @@ themes/<key>/
   media/                  the theme's own images, videos, audio, and models
 ```
 
+A presentation can contain several themes. When you choose a theme with “Change Theme…”, MarkdownPoint sets each slide's `layout` to the closest layout the new theme has. Anything that layout has no place for is left on the slide where it was. The previous theme stays in the presentation's folder.
+
 ## Master, layouts, and slides
 
 The master applies to every slide. Layouts define the objects and placeholders for each kind of slide. A slide selects a layout and can add objects or override keys of the layout's and the master's objects.
@@ -72,7 +74,7 @@ Every theme has a `light` and a `dark` scheme and can add more, such as Basic's 
 }
 ```
 
-A role set to `{brand.colors.ember}` uses the brand color named `ember`. A scheme sets all six roles: `background`, `text`, `muted`, `accent`, `separator`, and `link`. It can add roles of its own. The [scheme colors reference](reference/1.0.md#scheme-colors) says what each role colors.
+A role set to `{brand.colors.ember}` uses the brand color named `ember`. A scheme sets all six roles: `background`, `text`, `muted`, `accent`, `separator`, and `link`. It can add roles of its own. The [scheme colors reference](reference/1.1.md#scheme-colors) says what each role colors.
 
 ## Text styles
 
@@ -91,7 +93,7 @@ A text object uses a named text style from the theme. Define every style that th
 
 Set `font-family` to `display`, `body`, or `mono`. The `fonts` map assigns a family to each role. Changing `fonts.body` changes the family used by text with the `body` role. A text style also sets size, weight, color, and spacing.
 
-The [font reference](reference/1.0.md#fonts) lists the bundled families. Bundled families need no font files. For other families, include the font files with the theme. List one `.eot` file per face under `font-files`, keyed by the family name used in `fonts`. A role whose family is neither bundled nor in `font-files` reads with a `missing-font` warning, and a key that no role names reads with an `ignored-key` warning. A theme can also include its own copy of a bundled family, and its slides then use that copy. MarkdownPoint saves these files in the theme's `fonts` folder. The reference explains how to read a face from its `.eot` file.
+The [font reference](reference/1.1.md#fonts) lists the bundled families. Bundled families need no font files. For other families, include the font files with the theme. List one `.eot` file per face under `font-files`, keyed by the family name used in `fonts`. A role whose family is neither bundled nor in `font-files` reads with a `missing-font` warning, and a key that no role names reads with an `ignored-key` warning. A theme can also include its own copy of a bundled family, and its slides then use that copy. MarkdownPoint saves these files in the theme's `fonts` folder. The reference explains how to read a face from its `.eot` file.
 
 ## Layouts
 
@@ -146,7 +148,7 @@ The layout's `text` holds the words of its own objects. A placeholder's `file` a
 
 ## Backgrounds
 
-A slide shows its own `background`, else its layout's, else the master's. Each one replaces the whole background below it. Without any, the slide shows its scheme's `background` color. `master.json` and a layout take a `background` with a slide's keys: a `fill`, and an `image` over it. A theme's image is only the finished picture. It has no `prompt`, `image-style`, `transparent-background`, `restyle`, or `restyled-from`. Its `file` is in the theme's folder, or there is one file per color scheme. A theme's image objects name their files the same way. The reference lists the keys of a [theme background](reference/1.0.md#theme-background).
+A slide shows its own `background`, else its layout's, else the master's. Each one replaces the whole background below it. Without any, the slide shows its scheme's `background` color. `master.json` and a layout take a `background` with a slide's keys: a `fill`, and an `image` over it. A theme's image is only the finished picture. It has no `prompt`, `image-style`, `transparent-background`, `restyle`, or `restyled-from`. Its `file` is in the theme's folder, or there is one file per color scheme. A theme's image objects name their files the same way. The reference lists the keys of a [theme background](reference/1.1.md#theme-background).
 
 ![The title slide drawn by MarkdownPoint](images/first-deck-title.png)
 
@@ -208,14 +210,14 @@ The master also sets a column grid, a baseline grid, and two guides. MarkdownPoi
 
 `unit-scale` is how many meters one canvas unit represents in 3D. With Studio's value of 0.01, a canvas unit is one centimeter.
 
-A theme is exported and imported as a `.mdptheme` file. This is a ZIP archive of one folder named with the theme's key. The folder contains the theme's files and a `manifest.json` that lists each of them with its size and SHA-256 digest, and only those. It can also hold two folders the manifest doesn't list. `previews/` has a picture of the theme and one of each example slide. `example/` has a presentation that a new presentation can start from. “Export Theme…” saves a theme whose fonts MarkdownPoint includes as a `.mdptheme` file. It writes the theme's JSON files and the files they name. “Import Theme…” adds one to a presentation. The reference lists its keys under [theme-package](reference/1.0.md#theme-package).
+A theme is exported and imported as a `.mdptheme` file. This is a ZIP archive of one folder named with the theme's key. The folder contains the theme's files and a `manifest.json` that lists each of them with its size and SHA-256 digest, and only those. It can also hold two folders the manifest doesn't list. `previews/` has a picture of the theme and one of each example slide. `example/` has a presentation that a new presentation can start from. “Export Theme…” saves a theme whose fonts MarkdownPoint includes as a `.mdptheme` file. It writes the theme's JSON files and the files they name. “Import Theme…” adds one to a presentation. The reference lists its keys under [theme-package](reference/1.1.md#theme-package).
 
 ## Changing a theme by hand
 
-A presentation can contain several themes. If the new theme is missing a layout used by your slides, MarkdownPoint copies that layout into it when you switch. The previous theme stays in the folder.
+To give a presentation another theme, use “Change Theme…”. If you edit `theme` in the .mdpoint file instead, no slide's `layout` changes, and each slide whose layout isn't in the new theme shows “This slide can’t be shown”.
 
 A change to master.json affects every slide. A change to a layout affects every slide that uses it.
 
 MarkdownPoint picks up theme changes made outside the app while the presentation is open. It doesn't while the presentation is shared for editing together. If a layout can't be read, each slide that uses it shows “This slide can’t be shown”, and the problem is listed under “Issues” in the inspector. If the master can't be read, every slide shows that message. A merge conflict that git leaves in a theme file is one of these problems, and the issue names the line where the conflict starts.
 
-The reference lists every key of [master.json](reference/1.0.md#master) and [a layout](reference/1.0.md#layout).
+The reference lists every key of [master.json](reference/1.1.md#master) and [a layout](reference/1.1.md#layout).

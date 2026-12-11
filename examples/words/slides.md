@@ -14,7 +14,7 @@ Marks, links, and colors==.==
 <!-- text: body -->
 Words can be **bold**, *italic*, ==highlighted==, ~~struck through~~, or `code`. The 2 in x<sup>2</sup> is raised, and the one in H<sub>2</sub>O is lowered.
 
-[A link](https://markdownpoint.com) opens a webpage, and [these words]{color=accent} are in the accent color.
+[A link](https://markdownpoint.com) opens a web page, and [these words]{color=accent} are in the accent color.
 
 <!-- slide: lists -->
 

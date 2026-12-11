@@ -1,6 +1,6 @@
 # MarkdownPoint file format
 
-MarkdownPoint is a presentation app for Mac and Windows: [markdownpoint.com](https://markdownpoint.com).
+MarkdownPoint is a presentation app for Linux, Mac, and Windows. Download it free at [markdownpoint.com](https://markdownpoint.com).
 
 Each presentation is a folder with two main files:
 
@@ -23,7 +23,7 @@ Each slide has an id. Its marker in `slides.md` and its entry in `presentation.m
 
 Objects use the selected theme's fonts, color schemes, text styles, and layouts. A slide can add objects and override keys of the objects it inherits from its layout and master.
 
-Text and image objects use a 2D frame for position and size. A 3D model has a position, rotation, and scale. Keyframes animate an object's parameters over time. The [reference](reference/1.0.md#objects) lists each key's units, defaults, and allowed values.
+Text and image objects use a 2D frame for position and size. A 3D model has a position, rotation, and scale. Keyframes animate an object's parameters over time. The [reference](reference/1.1.md#objects) lists each key's units, defaults, and allowed values.
 
 ## A small presentation
 
@@ -54,7 +54,8 @@ The [complete presentation](examples/first-deck) includes the theme and JSON fil
 - **[The .md file](md-file.md)**: write the words, arrange slides, and add presenter notes. Start here when editing a presentation by hand.
 - **[The .mdpoint file](mdpoint-file.md)**: place objects, set their keys, and animate them.
 - **[Themes](themes.md)**: share fonts, colors, text styles, and layouts across slides.
-- **[Reference, version 1.0](reference/1.0.md)**: look up a key's exact meaning, values, units, and defaults.
+- **[Reference, version 1.1](reference/1.1.md)**: look up a key's exact meaning, values, units, and defaults.
+- **[Format changes](changelog.md)**: see what each format version adds and find its reference.
 - **[Agent contract, version 1](agent/1/README.md)**: the methods, requests, and errors coding agents use with the running app.
 
 ## Files and folders
@@ -79,7 +80,7 @@ Keep one `slides.md` and one `presentation.mdpoint` at the folder's root. The tw
 
 A presentation's folder contains one presentation. Except in `versions/`, a folder inside it that contains a `slides.md` and a `presentation.mdpoint` is a presentation of its own and isn't part of the one around it. MarkdownPoint doesn't open or create a presentation inside another presentation's folder.
 
-MarkdownPoint doesn't copy unrelated files in the folder. Symbolic links and aliases aren't supported. Copy the original files into the folder. A file or folder name follows the rules in [File names and paths](reference/1.0.md#paths). For example, it can't start with a dot, contain `#`, end in a space or a dot, or be a name Windows reserves, such as `CON`. MarkdownPoint hides a file or folder whose name starts with a dot. It lists a file with one of the other names but can't use it until you rename it.
+MarkdownPoint doesn't copy unrelated files in the folder. Symbolic links and aliases aren't supported. Copy the original files into the folder. A file or folder name follows the rules in [File names and paths](reference/1.1.md#paths). For example, it can't start with a dot, contain `#`, end in a space or a dot, or be a name Windows reserves, such as `CON`. MarkdownPoint hides a file or folder whose name starts with a dot. It lists a file with one of the other names but can't use it until you rename it.
 
 Files and folders whose names start with `.markdownpoint` belong to MarkdownPoint. They can be in the presentation's folder or next to it. They are never part of the presentation. Each example's `.gitignore` excludes them from git with the line `.markdownpoint*`.
 
@@ -103,9 +104,13 @@ Include `versions/` in git if you want to keep the saved versions with the prese
 
 Every file states its format version in quotes. The version is a major and a minor number: `"markdownpoint": "1.0"` in JSON and `markdownpoint: "1.0"` in the .md file's frontmatter. The quotes are needed because 1.10 and 1.1 are the same number.
 
-A later MarkdownPoint can add a key, a word, or an object type to a format version without changing its number. A later minor version can add data that an earlier reader skips. When MarkdownPoint opens such a file, it shows a notice and keeps the unknown data when it saves. An unknown key, word, or object stays as long as the record or entry that contains it does. An unknown word can decide which keys its record needs. A text's `auto-size` does when its frame leaves out a side. MarkdownPoint then passes over the whole record: it draws nothing for it and keeps it as written. A list of values is one exception. A save that changes the list writes the whole list again, and the unknown data in it is lost. A record is another. A save that changes the word that picks the record's keys writes that record anew, and the unknown data in it is lost. In the .md file, an unknown Markdown form stays as written until its block is edited or the file is formatted. It is then written as plain words. A later minor version's block in the .md file stays as written where it stood. It starts at a [marker-shaped](md-file.md#escapes) comment line whose word an earlier MarkdownPoint doesn't know. A marker that a minor version adds is a marker only in a file of that version or later. A misspelling of it is an error only in those files. In an earlier version's file, either line is a note. If two people duplicate a slide before their copies sync, the unknown data stays in only one of the copies. Saving writes the later of two version numbers: the file's and the saving MarkdownPoint's own. A presentation's two files are saved with one version number. It is the later of their two numbers and the saving MarkdownPoint's own. Saving never lowers a file's version number. A version 2.0 file requires MarkdownPoint 2.
+Each minor version adds keys, words, or object types to the version before it. [Format changes](changelog.md) lists them. Once a MarkdownPoint that reads a version is released, nothing more is added to that version. Anything added later goes into the next minor version. Version 1.0 is the one exception. MarkdownPoint 1.0.2 added two things to it, and Format changes lists them under 1.0.
 
-A later minor version can widen a key's range. It can't raise the limits the reference lists under [The format version](reference/1.0.md#format-version).
+Each file states the earliest version that has everything the file uses. A presentation whose soundtrack has beat grids states "1.1" in its .mdpoint file. The presentation's .md file states "1.0" unless something in it needs a later version. Each time MarkdownPoint saves a file, it writes the version that file needs. If the beat grids are the only thing from 1.1 and you remove them, the .mdpoint file states "1.0" again after the next save. When an earlier MarkdownPoint saves a file from a later minor version, the file's version doesn't change.
+
+An earlier MarkdownPoint can skip anything a later minor version adds. When it opens a file from a later minor version, it shows a notice and keeps the unknown data when it saves. An unknown key, word, or object stays as long as the record or entry that contains it does. A list of values is one exception. A save that changes the list writes the whole list again, and the unknown data in it is lost. A record is another. A save that changes the word that picks the record's keys writes that record anew, and the unknown data in it is lost. An unknown word can decide which keys its record needs. A text's `auto-size` does when its frame leaves out a side. MarkdownPoint then draws nothing for the whole record and keeps it as written. A later minor version can also let a record leave out a needed key or have a pair of keys that an earlier version refuses, unless version 1.0 needs that key or refuses that pair. MarkdownPoint 1.1.0 and later also draw nothing for such a record in a file whose minor version is later than the one they read. They keep the record as written. In a file of any minor version, they still refuse a key without the key it needs beside it, such as an emphasis's `seed` without `order`. They also refuse an emphasis's `seed` beside any `order` they know except `random`. In the .md file, an unknown Markdown form stays as written until its block is edited or the file is formatted. It is then written as plain words. A later minor version's block in the .md file stays as written where it stood. It starts at a [marker-shaped](md-file.md#escapes) comment line whose word an earlier MarkdownPoint doesn't know. A marker that a minor version adds is a marker only in a file of that version or later. A misspelling of it is an error only in those files. In an earlier version's file, either line is a note. If two people duplicate a slide before their copies sync, the unknown data stays in only one of the copies. A version 2.0 file requires MarkdownPoint 2.
+
+A later minor version can widen a key's range. It can't raise the limits the reference lists under [The format version](reference/1.1.md#format-version).
 
 ## License
 
