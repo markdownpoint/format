@@ -57,6 +57,7 @@ The [complete presentation](examples/first-deck) includes the theme and JSON fil
 - **[Reference, version 1.1](reference/1.1.md)**: look up a key's exact meaning, values, units, and defaults.
 - **[Format changes](changelog.md)**: see what each format version adds and find its reference.
 - **[Agent contract, version 1](agent/1/README.md)**: the methods, requests, and errors coding agents use with the running app.
+- **[Prompt files](prompt-files.md)**: save the prompt you gave an AI service beside the song, picture, video, or 3D model it made.
 
 ## Files and folders
 
